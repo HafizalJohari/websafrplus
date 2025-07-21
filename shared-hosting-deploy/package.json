@@ -1,0 +1,17 @@
+{
+  "name": "safrplus-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node .next/standalone/server.js",
+    "build": "next build"
+  },
+  "dependencies": {
+    "next": "15.2.4",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

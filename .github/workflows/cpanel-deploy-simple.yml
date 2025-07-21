@@ -1,0 +1,91 @@
+name: Deploy to cPanel
+
+on:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22.16.0'
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: npm ci
+      
+    - name: Build application
+      run: npm run build
+      
+    - name: Prepare cPanel deployment
+      run: |
+        # Create deployment directory
+        mkdir -p cpanel-deploy
+        
+        # Copy built application
+        cp -r .next app components lib public styles cpanel-deploy/
+        
+        # Copy configuration files
+        cp package.json package-lock.json next.config.mjs cpanel-deploy/
+        
+        # Create cPanel-specific files
+        cat > cpanel-deploy/package.json << 'EOF'
+        {
+          "name": "safrplus-website",
+          "version": "1.0.0",
+          "private": true,
+          "scripts": {
+            "start": "next start -p $PORT"
+          },
+          "dependencies": {
+            "next": "15.2.4",
+            "react": "^19",
+            "react-dom": "^19"
+          },
+          "engines": {
+            "node": ">=18.0.0"
+          }
+        }
+        EOF
+        
+        # Create .htaccess
+        cat > cpanel-deploy/.htaccess << 'EOF'
+        RewriteEngine On
+        RewriteCond %{REQUEST_FILENAME} !-f
+        RewriteCond %{REQUEST_FILENAME} !-d
+        RewriteRule ^(.*)$ /index.html [QSA,L]
+        EOF
+        
+        # Create startup script
+        cat > cpanel-deploy/start.sh << 'EOF'
+        #!/bin/bash
+        npm start
+        EOF
+        
+        chmod +x cpanel-deploy/start.sh
+        
+    - name: Deploy to cPanel
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+      with:
+        server: ${{ secrets.CPANEL_FTP_SERVER }}
+        username: ${{ secrets.CPANEL_FTP_USERNAME }}
+        password: ${{ secrets.CPANEL_FTP_PASSWORD }}
+        local-dir: ./cpanel-deploy/
+        server-dir: ./public_html/cpanel-deploy/
+        exclude: |
+          **/.git*
+          **/node_modules/**
+          **/.env*
+          
+    - name: Deployment complete
+      run: |
+        echo "✅ Deployment successful!"
+        echo "🌐 Your app is live at: https://safrplus.dev"
+        echo "📝 Remember to restart your Node.js app in cPanel if needed" 

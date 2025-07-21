@@ -3,14 +3,15 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ExternalLink, Github, Zap } from "lucide-react"
 import Image from "next/image"
+import { BackgroundBeams } from "@/components/ui/background-beams"
 
 export default function ProjectsPage() {
   const projects = [
     {
-      title: "AMS - Asset Management System",
+      title: "SAFR+ TRIONUS - Enterprise Asset Management",
       description:
-        "A comprehensive asset tracking and management solution designed for enterprises. Features real-time analytics, automated workflows, and advanced reporting capabilities.",
-      image: "/placeholder.svg?height=250&width=400",
+        "Enterprise-level asset management platform with advanced analytics, automated workflows, and comprehensive tracking capabilities for large organizations.",
+      image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202025-07-21%20at%2012.11.14%E2%80%AFPM-pwrs41VbilS6vcop6sxXhmobNr129G.png",
       status: "Live",
       category: "Enterprise Software",
       technologies: ["Next.js", "Supabase", "TypeScript", "Tailwind CSS"],
@@ -23,40 +24,19 @@ export default function ProjectsPage() {
     },
     {
       title: "Branchly - Link-in-bio Platform",
-      description:
-        "A beautiful and customizable link-in-bio platform that helps creators and businesses showcase their content with analytics and social media integration.",
-      image: "/placeholder.svg?height=250&width=400",
+      description: "Beautiful, customizable link-in-bio pages with analytics and social media integration.",
+      image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202025-07-21%20at%2012.19.22%E2%80%AFPM-A6eRug7FKlrsOCAc5ShoHT3NpoNBt7.png",
       status: "Live",
       category: "SaaS Platform",
       technologies: ["React", "Node.js", "MongoDB", "Stripe"],
       features: ["Customizable themes", "Analytics dashboard", "Social media integration", "QR code generation"],
     },
     {
-      title: "Ambition OS - Self-improvement Tool",
+      title: "LCLV - Real-time Computer Vision",
       description:
-        "A comprehensive personal development platform that helps users set goals, track habits, and achieve their ambitions through gamification and AI-powered insights.",
-      image: "/placeholder.svg?height=250&width=400",
-      status: "In Development",
-      category: "Personal Development",
-      technologies: ["React Native", "Firebase", "AI/ML", "Redux"],
-      features: ["Goal setting & tracking", "Habit formation tools", "AI-powered insights", "Gamification system"],
-    },
-    {
-      title: "AI School Scheduler",
-      description:
-        "An intelligent scheduling system that optimizes class timetables using machine learning algorithms, reducing conflicts and maximizing resource utilization.",
-      image: "/placeholder.svg?height=250&width=400",
-      status: "In Development",
-      category: "AI/Education",
-      technologies: ["Python", "TensorFlow", "React", "PostgreSQL"],
-      features: ["ML-powered optimization", "Conflict resolution", "Resource management", "Real-time updates"],
-    },
-    {
-      title: "LCLV Research - AI Hackathon Project",
-      description:
-        "An innovative AI research project developed during a hackathon, focusing on natural language processing and computer vision applications for educational content.",
-      image: "/placeholder.svg?height=250&width=400",
-      status: "Prototype",
+        "This project is a real-time computer vision application built with Typescript, Next.js and TailwindCSS that leverages the Moondream AI model for advanced visual analysis.",
+      image: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/404080997-193ff854-8130-4ff2-8751-96447c1b1fe3-zZAt2wMmmklwDMCmhI0K0pmCgXL1Qd.png",
+      status: "Open Source",
       category: "AI Research",
       technologies: ["Python", "OpenAI", "Computer Vision", "NLP"],
       features: [
@@ -66,19 +46,47 @@ export default function ProjectsPage() {
         "Research data visualization",
       ],
     },
+    {
+      title: "AmbitionOS - Personal Growth Platform",
+      description:
+        "Supercharge your personal growth with AI-powered goal tracking, daily inspiration, and structured reflections. Your daily productivity companion for achieving ambitions.",
+      image: "/ambitionOS.png",
+      status: "In Development",
+      category: "Personal Development",
+      technologies: ["Next.js", "React", "TypeScript", "AI/ML"],
+      features: ["Goal clarification framework", "AI-generated daily content", "Structured reflections", "Productivity tracking"],
+    },
+    {
+      title: "AI School Scheduler",
+      description:
+        "An intelligent scheduling system that optimizes class timetables using machine learning algorithms, reducing conflicts and maximizing resource utilization.",
+      image: "/placeholder.svg",
+      status: "In Development",
+      category: "AI/Education",
+      technologies: ["Python", "TensorFlow", "React", "PostgreSQL"],
+      features: ["ML-powered optimization", "Conflict resolution", "Resource management", "Real-time updates"],
+    },
   ]
 
   return (
-    <div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold mb-4">Our Projects</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+    <div className="min-h-screen">
+      {/* Hero Section with Background Beams */}
+      <div className="relative h-[40rem] w-full flex flex-col items-center justify-center antialiased overflow-hidden">
+        <div className="max-w-2xl mx-auto p-4 relative z-10">
+          <h1 className="text-4xl md:text-7xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-b from-foreground to-muted-foreground text-center">
+            Our Projects
+          </h1>
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-center">
             Explore our portfolio of innovative software solutions. Each project represents our commitment to excellence
             and cutting-edge technology.
           </p>
         </div>
+        <BackgroundBeams />
+      </div>
+
+      {/* Projects Content */}
+      <div className="py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
 
         {/* Projects Grid */}
         <div className="space-y-12">
@@ -86,7 +94,7 @@ export default function ProjectsPage() {
             <Card key={index} className="overflow-hidden hover:shadow-lg transition-shadow">
               <div className="grid lg:grid-cols-2 gap-0">
                 <div className="aspect-video lg:aspect-auto relative">
-                  <Image src={project.image || "/placeholder.svg"} alt={project.title} fill className="object-cover" />
+                  <Image src={project.image} alt={project.title} fill className="object-cover" />
                 </div>
                 <div className="p-6 lg:p-8">
                   <div className="flex items-start justify-between mb-4">
@@ -165,6 +173,7 @@ export default function ProjectsPage() {
               <p className="text-muted-foreground">Client Satisfaction</p>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>

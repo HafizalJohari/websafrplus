@@ -36,15 +36,10 @@ export default function ContactPage() {
     {
       icon: Mail,
       label: "Email",
-      value: "hello@safrplus.com",
-      href: "mailto:hello@safrplus.com",
+      value: "hello@safrplus.dev",
+      href: "mailto:hello@safrplus.dev",
     },
-    {
-      icon: Phone,
-      label: "Phone",
-      value: "+1 (555) 123-4567",
-      href: "tel:+15551234567",
-    },
+    
     {
       icon: MapPin,
       label: "Location",
@@ -63,14 +58,14 @@ export default function ContactPage() {
     {
       icon: Linkedin,
       label: "LinkedIn",
-      href: "https://linkedin.com/company/safrplus",
+      href: "https://www.linkedin.com/company/safr-plus/",
       username: "SAFR+",
     },
     {
       icon: Mail,
       label: "Email",
-      href: "mailto:hello@safrplus.com",
-      username: "hello@safrplus.com",
+      href: "mailto:hello@safrplus.dev",
+      username: "hello@safrplus.dev",
     },
   ]
 
@@ -79,71 +74,16 @@ export default function ContactPage() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold mb-4">Get In Touch</h1>
+          <h1 className="text-4xl font-bold mb-4">Contact Us</h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
             Ready to start your next project? We'd love to hear from you. Send us a message and we'll respond as soon as
             possible.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-12">
-          {/* Contact Form */}
-          <div className="lg:col-span-2">
-            <Card>
-              <CardHeader>
-                <CardTitle>Send us a message</CardTitle>
-                <CardDescription>Fill out the form below and we'll get back to you within 24 hours.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="name">Name *</Label>
-                      <Input
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="Your full name"
-                        required
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="email">Email *</Label>
-                      <Input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="your.email@example.com"
-                        required
-                      />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="message">Message *</Label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      placeholder="Tell us about your project, timeline, and any specific requirements..."
-                      rows={6}
-                      required
-                    />
-                  </div>
-                  <Button type="submit" size="lg" className="w-full">
-                    <Send className="mr-2 h-4 w-4" />
-                    Send Message
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Contact Info Sidebar */}
-          <div className="space-y-8">
+        <div className="grid lg:grid-cols-3 gap-8">
+          {/* Left Column - Contact Info & Social Links */}
+          <div className="space-y-6">
             {/* Contact Information */}
             <Card>
               <CardHeader>
@@ -200,16 +140,77 @@ export default function ContactPage() {
                 ))}
               </CardContent>
             </Card>
-
-            {/* Quick Response */}
-            <div className="bg-primary/5 border border-primary/20 rounded-lg p-6">
-              <h3 className="font-semibold mb-2">Quick Response Guarantee</h3>
-              <p className="text-sm text-muted-foreground">
-                We typically respond to all inquiries within 24 hours during business days. For urgent matters, please
-                call us directly.
-              </p>
-            </div>
           </div>
+
+          {/* Center Column - Contact Form */}
+          <div className="lg:col-span-2">
+            <Card>
+              <CardHeader>
+                <CardTitle>Send us a message</CardTitle>
+                <CardDescription>Fill out the form below and we'll get back to you within 24 hours.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="name">Name *</Label>
+                      <Input
+                        id="name"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Your full name"
+                        required
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email *</Label>
+                      <Input
+                        id="email"
+                        name="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="your.email@example.com"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="message">Message *</Label>
+                    <Textarea
+                      id="message"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="Tell us about your project, timeline, and any specific requirements..."
+                      rows={6}
+                      required
+                    />
+                  </div>
+                  <Button type="submit" size="lg" className="w-full">
+                    <Send className="mr-2 h-4 w-4" />
+                    Send Message
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* Bottom Section - Quick Response Guarantee */}
+        <div className="mt-12">
+          <Card className="bg-primary/5 border-primary/20">
+            <CardContent className="pt-6">
+              <div className="text-center">
+                <h3 className="font-semibold text-lg mb-3">Quick Response Guarantee</h3>
+                <p className="text-muted-foreground max-w-2xl mx-auto">
+                  We typically respond to all inquiries within 24 hours during business days. For urgent matters, please
+                  call us directly at through our email.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>

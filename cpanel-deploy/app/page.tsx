@@ -1,0 +1,402 @@
+import { Button } from "@/components/ui/button"
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { ArrowRight, Zap, Brain, Smartphone, Cable } from "lucide-react"
+import Link from "next/link"
+import Image from "next/image"
+import { Badge } from "@/components/ui/badge"
+import { ParallaxSection, ParallaxText, FadeInSection } from "@/components/parallax-section"
+import HeroAnimation from "@/components/hero-animation"
+
+export default function HomePage() {
+  const featuredProjects = [
+    {
+      title: "SAFR+ TRIONUS - Enterprise Asset Management",
+      description:
+        "Enterprise-level asset management platform with advanced analytics, automated workflows, and comprehensive tracking capabilities for large organizations.",
+      image:
+        "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202025-07-21%20at%2012.11.14%E2%80%AFPM-pwrs41VbilS6vcop6sxXhmobNr129G.png",
+      status: "Live",
+    },
+    {
+      title: "Branchly - Link-in-bio Platform",
+      description: "Beautiful, customizable link-in-bio pages with analytics and social media integration.",
+      image:
+        "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202025-07-21%20at%2012.19.22%E2%80%AFPM-A6eRug7FKlrsOCAc5ShoHT3NpoNBt7.png",
+      status: "Live",
+    },
+    {
+      title: "LCLV - Real-time Computer Vision",
+      description:
+        "This project is a real-time computer vision application built with Typescript, Next.js and TailwindCSS that leverages the Moondream AI model for advanced visual analysis.",
+      image:
+        "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/404080997-193ff854-8130-4ff2-8751-96447c1b1fe3-zZAt2wMmmklwDMCmhI0K0pmCgXL1Qd.png",
+      status: "Live",
+    },
+  ]
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section - Full Viewport */}
+      <section className="relative h-screen px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-primary/10 via-background to-secondary/10 flex items-center overflow-hidden">
+        {/* Three.js Background Animation */}
+        <HeroAnimation />
+
+        <div className="max-w-7xl mx-auto text-center relative z-10">
+          <ParallaxText speed={0.2} fadeIntensity={0.3}>
+            <h1 className="text-4xl sm:text-6xl font-bold tracking-tight mb-6">
+              We build <span className="text-primary">smarter software</span>,{" "}
+              <span className="text-secondary-foreground">faster</span>.
+            </h1>
+          </ParallaxText>
+
+          <ParallaxText speed={0.4} fadeIntensity={0.4}>
+            <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+              SAFR+ is a cutting-edge software powerhouse specializing in AI automation, modern app development, and
+              seamless system integration. We transform ideas into powerful digital solutions.
+            </p>
+          </ParallaxText>
+
+          <ParallaxText speed={0.6} fadeIntensity={0.5}>
+            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+              <Button
+                size="lg"
+                className="rounded-full px-8 py-3 font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+                asChild
+              >
+                <Link href="/projects">
+                  View Our Work <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="rounded-full px-8 py-3 font-semibold bg-transparent border-2 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                asChild
+              >
+                <Link href="/contact">Get In Touch</Link>
+              </Button>
+            </div>
+          </ParallaxText>
+        </div>
+
+        {/* Decorative Elements with Enhanced Parallax */}
+        <ParallaxSection speed={0.1} className="absolute top-20 left-10 w-20 h-20 bg-primary/10 rounded-full blur-xl" fadeEffect>
+          <div />
+        </ParallaxSection>
+        <ParallaxSection
+          speed={-0.1}
+          className="absolute bottom-20 right-10 w-32 h-32 bg-secondary/10 rounded-full blur-xl"
+          fadeEffect
+        >
+          <div />
+        </ParallaxSection>
+        <ParallaxSection
+          speed={0.3}
+          className="absolute top-1/2 left-1/4 w-16 h-16 bg-accent/10 rounded-full blur-lg"
+          fadeEffect
+        >
+          <div />
+        </ParallaxSection>
+      </section>
+
+      {/* Brief Intro */}
+      <FadeInSection>
+        <section className="py-16 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid md:grid-cols-3 gap-8">
+              <div className="text-center">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Cable className="h-8 w-8 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-2">AI Automation</h3>
+                <p className="text-muted-foreground">
+                  Intelligent solutions that automate complex workflows and enhance decision-making processes.
+                </p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Smartphone className="h-8 w-8 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-2">App Development</h3>
+                <p className="text-muted-foreground">
+                  Modern, scalable applications built with cutting-edge technologies and best practices.
+                </p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Zap className="h-8 w-8 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-2">System Integration</h3>
+                <p className="text-muted-foreground">
+                  Seamless integration of diverse systems to create unified, efficient workflows.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </FadeInSection>
+
+      {/* Featured Projects */}
+      <FadeInSection delay={0.2}>
+        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-muted/50">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold mb-4">Featured Projects</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Discover some of our latest work that showcases our expertise in building innovative software solutions.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-8">
+              {featuredProjects.map((project, index) => (
+                <Card key={index} className="overflow-hidden hover:shadow-lg transition-shadow h-[400px] flex flex-col">
+                  <div className="aspect-video relative">
+                    <Image src={project.image || "/placeholder.svg"} alt={project.title} fill className="object-cover" />
+                    <div className="absolute top-4 right-4">
+                      <span
+                        className={`px-2 py-1 text-xs rounded-full ${
+                          project.status === "Live"
+                            ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
+                            : "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200"
+                        }`}
+                      >
+                        {project.status}
+                      </span>
+                    </div>
+                  </div>
+                  <CardHeader className="flex-1 flex flex-col justify-between">
+                    <div>
+                      <CardTitle className="text-lg line-clamp-2">{project.title}</CardTitle>
+                      <CardDescription className="line-clamp-3 mt-2">{project.description}</CardDescription>
+                    </div>
+                  </CardHeader>
+                </Card>
+              ))}
+            </div>
+            <div className="text-center mt-12">
+              <Button className="rounded-full" asChild>
+                <Link href="/projects">
+                  View All Projects <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+      </FadeInSection>
+
+      {/* Our Clients Section */}
+      <FadeInSection delay={0.4}>
+        <section className="py-16 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold mb-4">Our Clients</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                We're proud to work with organizations across diverse industries, from government institutions to private
+                enterprises, delivering tailored solutions that drive success.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8 mb-12">
+              {/* Institut Dato' Onn */}
+              <div className="group relative overflow-hidden rounded-lg bg-muted hover:shadow-lg transition-all duration-300">
+                <div className="aspect-video relative">
+                  <Image
+                    src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202025-07-21%20at%2011.45.49%E2%80%AFAM.png-cxKCNnAZaE5i1oBvvSCZg5fEPh80eG.jpeg"
+                    alt="Institut Dato' Onn Website"
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300" />
+                  <div className="absolute bottom-4 left-4 text-white">
+                    <h3 className="font-semibold text-lg">Institut Dato' Onn</h3>
+                    <p className="text-sm opacity-90">Educational Institution</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Mode Team */}
+              <div className="group relative overflow-hidden rounded-lg bg-muted hover:shadow-lg transition-all duration-300">
+                <div className="aspect-video relative">
+                  <Image
+                    src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202025-07-21%20at%2011.45.16%E2%80%AFAM-5tgXPjn0wzLte4LGeLY5jvDoM3TU8k.png"
+                    alt="Mode Team Website"
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300" />
+                  <div className="absolute bottom-4 left-4 text-white">
+                    <h3 className="font-semibold text-lg">Mode Team</h3>
+                    <p className="text-sm opacity-90">Event Management</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Johor Military Forces */}
+              <div className="group relative overflow-hidden rounded-lg bg-muted hover:shadow-lg transition-all duration-300">
+                <div className="aspect-video relative">
+                  <Image
+                    src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202025-07-21%20at%2011.43.49%E2%80%AFAM.png-Yo44PnZszhJkP91byZmC3EgYrRjeti.jpeg"
+                    alt="Johor Military Forces Website"
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300" />
+                  <div className="absolute bottom-4 left-4 text-white">
+                    <h3 className="font-semibold text-lg">Johor Military Forces</h3>
+                    <p className="text-sm opacity-90">Government & Defense</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Client Stats */}
+            <div className="grid md:grid-cols-4 gap-8 text-center">
+              <div>
+                <div className="text-2xl font-bold text-primary mb-2">15+</div>
+                <p className="text-muted-foreground text-sm">Happy Clients</p>
+              </div>
+              <div>
+                <div className="text-2xl font-bold text-primary mb-2">3</div>
+                <p className="text-muted-foreground text-sm">Industries Served</p>
+              </div>
+              <div>
+                <div className="text-2xl font-bold text-primary mb-2">98%</div>
+                <p className="text-muted-foreground text-sm">Client Retention</p>
+              </div>
+              <div>
+                <div className="text-2xl font-bold text-primary mb-2">24/7</div>
+                <p className="text-muted-foreground text-sm">Support Available</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </FadeInSection>
+
+      {/* Tech Stack Section */}
+      <FadeInSection delay={0.6}>
+        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-muted/50">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold mb-4">Powered by Modern Technology</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                We leverage cutting-edge technologies to build scalable, secure, and innovative solutions.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+              {/* AI & ML */}
+              <div className="text-center p-6 bg-background rounded-lg border hover:shadow-md transition-shadow">
+                <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <Brain className="h-6 w-6 text-blue-600" />
+                </div>
+                <h3 className="font-semibold mb-2">AI & ML</h3>
+                <div className="flex flex-wrap gap-1 justify-center">
+                  <Badge variant="outline" className="text-xs">
+                    OpenAI
+                  </Badge>
+                  <Badge variant="outline" className="text-xs">
+                    Claude
+                  </Badge>
+                  <Badge variant="outline" className="text-xs">
+                    LangChain
+                  </Badge>
+                </div>
+              </div>
+
+              {/* Frontend */}
+              <div className="text-center p-6 bg-background rounded-lg border hover:shadow-md transition-shadow">
+                <div className="w-12 h-12 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <Smartphone className="h-6 w-6 text-green-600" />
+                </div>
+                <h3 className="font-semibold mb-2">Frontend</h3>
+                <div className="flex flex-wrap gap-1 justify-center">
+                  <Badge variant="outline" className="text-xs">
+                    Next.js
+                  </Badge>
+                  <Badge variant="outline" className="text-xs">
+                    React
+                  </Badge>
+                  <Badge variant="outline" className="text-xs">
+                    TypeScript
+                  </Badge>
+                </div>
+              </div>
+
+              {/* Backend */}
+              <div className="text-center p-6 bg-background rounded-lg border hover:shadow-md transition-shadow">
+                <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <Zap className="h-6 w-6 text-purple-600" />
+                </div>
+                <h3 className="font-semibold mb-2">Backend</h3>
+                <div className="flex flex-wrap gap-1 justify-center">
+                  <Badge variant="outline" className="text-xs">
+                    Supabase
+                  </Badge>
+                  <Badge variant="outline" className="text-xs">
+                    PostgreSQL
+                  </Badge>
+                  <Badge variant="outline" className="text-xs">
+                    Node.js
+                  </Badge>
+                </div>
+              </div>
+
+              {/* Cloud */}
+              <div className="text-center p-6 bg-background rounded-lg border hover:shadow-md transition-shadow">
+                <div className="w-12 h-12 bg-orange-100 dark:bg-orange-900/20 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <Brain className="h-6 w-6 text-orange-600" />
+                </div>
+                <h3 className="font-semibold mb-2">Cloud</h3>
+                <div className="flex flex-wrap gap-1 justify-center">
+                  <Badge variant="outline" className="text-xs">
+                    Azure
+                  </Badge>
+                  <Badge variant="outline" className="text-xs">
+                    AWS
+                  </Badge>
+                  <Badge variant="outline" className="text-xs">
+                    Vercel
+                  </Badge>
+                </div>
+              </div>
+            </div>
+
+            {/* All Technologies */}
+            <div className="text-center">
+              <p className="text-sm text-muted-foreground mb-4">And many more technologies:</p>
+              <div className="flex flex-wrap gap-2 justify-center max-w-4xl mx-auto">
+                {[
+                  "Python",
+                  "FastAPI",
+                  "MongoDB",
+                  "Redis",
+                  "Firebase",
+                  "TensorFlow",
+                  "PyTorch",
+                  "Docker",
+                  "Kubernetes",
+                  "Git",
+                  "GitHub Actions",
+                  "Tailwind CSS",
+                  "React Native",
+                  "Vue.js",
+                  "Express.js",
+                  "Hugging Face",
+                  "CI/CD",
+                  "Jest",
+                ].map((tech, index) => (
+                  <Badge
+                    key={index}
+                    variant="secondary"
+                    className="text-xs opacity-75 hover:opacity-100 transition-opacity"
+                  >
+                    {tech}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </FadeInSection>
+    </div>
+  )
+}

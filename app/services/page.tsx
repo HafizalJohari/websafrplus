@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Smartphone, Brain, Palette, Zap, ArrowRight, CheckCircle } from "lucide-react"
+import { Smartphone, Cable, Palette, Zap, ArrowRight, CheckCircle } from "lucide-react"
 import Link from "next/link"
 
 export default function ServicesPage() {
@@ -18,7 +18,7 @@ export default function ServicesPage() {
       ],
     },
     {
-      icon: Brain,
+      icon: Cable,
       title: "AI Automation",
       description: "Intelligent automation solutions that streamline workflows and enhance productivity.",
       features: [
