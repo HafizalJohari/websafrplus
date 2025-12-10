@@ -4,18 +4,6 @@ import type React from "react"
 import { useEffect, useRef, useState, useCallback } from "react"
 import { cn } from "@/lib/utils"
 
-// Throttle function for better performance
-function throttle<T extends (...args: any[]) => any>(func: T, limit: number): T {
-  let inThrottle: boolean
-  return ((...args: any[]) => {
-    if (!inThrottle) {
-      func.apply(this, args)
-      inThrottle = true
-      setTimeout(() => inThrottle = false, limit)
-    }
-  }) as T
-}
-
 interface ParallaxSectionProps {
   children: React.ReactNode
   speed?: number
@@ -23,25 +11,39 @@ interface ParallaxSectionProps {
   fadeEffect?: boolean
 }
 
+// Detect mobile device
+const isMobileDevice = () => {
+  if (typeof window === "undefined") return false
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768
+}
+
 export function ParallaxSection({ children, speed = 0.5, className, fadeEffect = false }: ParallaxSectionProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [offset, setOffset] = useState(0)
   const [opacity, setOpacity] = useState(1)
   const [isInView, setIsInView] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    setIsMobile(isMobileDevice())
+  }, [])
 
   const handleScroll = useCallback(() => {
     if (!ref.current) return
 
     const rect = ref.current.getBoundingClientRect()
-    const scrolled = window.pageYOffset
+    const scrolled = window.pageYOffset || window.scrollY || document.documentElement.scrollTop
     const viewportHeight = window.innerHeight
+    
+    // On mobile, reduce parallax intensity significantly or disable
+    const mobileSpeed = isMobile ? speed * 0.1 : speed
     
     // Calculate parallax offset with improved precision
     const elementTop = rect.top + scrolled
     const elementCenter = elementTop + rect.height / 2
     const viewportCenter = scrolled + viewportHeight / 2
     const distanceFromCenter = viewportCenter - elementCenter
-    const rate = distanceFromCenter * speed
+    const rate = distanceFromCenter * mobileSpeed
     setOffset(rate)
 
     // Enhanced fade effect with intersection observer
@@ -56,15 +58,14 @@ export function ParallaxSection({ children, speed = 0.5, className, fadeEffect =
       const fadeOpacity = Math.sin(easedProgress * Math.PI) * 0.7 + 0.3
       setOpacity(fadeOpacity)
     }
-  }, [speed, fadeEffect])
-
-  // Throttled scroll handler for better performance
-  const throttledHandleScroll = useCallback(
-    throttle(handleScroll, 16), // ~60fps
-    [handleScroll]
-  )
+  }, [speed, fadeEffect, isMobile])
 
   useEffect(() => {
+    // On mobile, disable parallax for better performance
+    if (isMobile && !fadeEffect) {
+      return
+    }
+
     // Intersection observer for better performance
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -72,7 +73,7 @@ export function ParallaxSection({ children, speed = 0.5, className, fadeEffect =
       },
       {
         threshold: 0.1,
-        rootMargin: "100px 0px -100px 0px",
+        rootMargin: isMobile ? "50px 0px -50px 0px" : "100px 0px -100px 0px",
       }
     )
 
@@ -80,31 +81,52 @@ export function ParallaxSection({ children, speed = 0.5, className, fadeEffect =
       observer.observe(ref.current)
     }
 
-    // Only add scroll listener when element is in view or nearby
+    // Throttle scroll events more aggressively on mobile
+    let rafId: number | null = null
+    let lastScrollTime = 0
+    const throttleDelay = isMobile ? 16 : 0 // ~60fps on mobile, immediate on desktop
+
     const handleScrollOptimized = () => {
-      if (isInView || (ref.current && Math.abs(ref.current.getBoundingClientRect().top) < window.innerHeight * 2)) {
-        throttledHandleScroll()
+      const now = Date.now()
+      if (now - lastScrollTime < throttleDelay && rafId) {
+        return
       }
+      lastScrollTime = now
+
+      if (rafId) {
+        cancelAnimationFrame(rafId)
+      }
+      
+      rafId = requestAnimationFrame(() => {
+        if (isInView || (ref.current && Math.abs(ref.current.getBoundingClientRect().top) < window.innerHeight * 2)) {
+          handleScroll()
+        }
+      })
     }
 
     window.addEventListener("scroll", handleScrollOptimized, { passive: true })
+    window.addEventListener("touchmove", handleScrollOptimized, { passive: true })
     handleScroll() // Initial call
 
     return () => {
       window.removeEventListener("scroll", handleScrollOptimized)
+      window.removeEventListener("touchmove", handleScrollOptimized)
+      if (rafId) {
+        cancelAnimationFrame(rafId)
+      }
       observer.disconnect()
     }
-  }, [throttledHandleScroll, isInView])
+  }, [handleScroll, isInView, isMobile, fadeEffect])
 
   return (
     <div
       ref={ref}
-      className={cn(className)}
+      className={cn("smooth-parallax", className)}
       style={{
-        transform: `translateY(${offset}px)`,
+        transform: isMobile && !fadeEffect ? "none" : `translate3d(0, ${offset}px, 0)`,
         opacity: fadeEffect ? opacity : 1,
-        transition: fadeEffect ? "opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1)" : "none",
-        willChange: fadeEffect ? "opacity, transform" : "transform",
+        transition: fadeEffect ? "opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1)" : isMobile ? "none" : "transform 0.1s ease-out",
+        willChange: isMobile && !fadeEffect ? "auto" : fadeEffect ? "opacity, transform" : "transform",
       }}
     >
       {children}
@@ -125,21 +147,29 @@ export function ParallaxText({ children, speed = 0.5, className, fadeIntensity =
   const [opacity, setOpacity] = useState(1)
   const [scale, setScale] = useState(1)
   const [isInView, setIsInView] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    setIsMobile(isMobileDevice())
+  }, [])
 
   const handleScroll = useCallback(() => {
     if (!ref.current) return
 
     const rect = ref.current.getBoundingClientRect()
-    const scrolled = window.pageYOffset
+    const scrolled = window.pageYOffset || window.scrollY || document.documentElement.scrollTop
     const viewportHeight = window.innerHeight
     const elementTop = rect.top + scrolled
     const elementHeight = rect.height
+
+    // On mobile, reduce parallax intensity significantly
+    const mobileSpeed = isMobile ? speed * 0.1 : speed
 
     // Calculate parallax offset with improved precision
     const elementCenter = elementTop + elementHeight / 2
     const viewportCenter = scrolled + viewportHeight / 2
     const distanceFromCenter = viewportCenter - elementCenter
-    const rate = distanceFromCenter * speed
+    const rate = distanceFromCenter * mobileSpeed
     setOffset(rate)
 
     // Enhanced fade and scale effects
@@ -153,16 +183,10 @@ export function ParallaxText({ children, speed = 0.5, className, fadeIntensity =
     const fadeOpacity = Math.sin(easedProgress * Math.PI) * (1 - fadeIntensity) + fadeIntensity
     setOpacity(fadeOpacity)
 
-    // Subtle scale effect
-    const scaleEffect = Math.sin(easedProgress * Math.PI) * 0.03 + 0.99
+    // Subtle scale effect (disabled on mobile)
+    const scaleEffect = isMobile ? 1 : Math.sin(easedProgress * Math.PI) * 0.03 + 0.99
     setScale(scaleEffect)
-  }, [speed, fadeIntensity])
-
-  // Throttled scroll handler for better performance
-  const throttledHandleScroll = useCallback(
-    throttle(handleScroll, 16), // ~60fps
-    [handleScroll]
-  )
+  }, [speed, fadeIntensity, isMobile])
 
   useEffect(() => {
     // Intersection observer for better performance
@@ -172,7 +196,7 @@ export function ParallaxText({ children, speed = 0.5, className, fadeIntensity =
       },
       {
         threshold: 0.1,
-        rootMargin: "150px 0px -150px 0px",
+        rootMargin: isMobile ? "50px 0px -50px 0px" : "150px 0px -150px 0px",
       }
     )
 
@@ -180,31 +204,52 @@ export function ParallaxText({ children, speed = 0.5, className, fadeIntensity =
       observer.observe(ref.current)
     }
 
-    // Only add scroll listener when element is in view or nearby
+    // Throttle scroll events more aggressively on mobile
+    let rafId: number | null = null
+    let lastScrollTime = 0
+    const throttleDelay = isMobile ? 16 : 0
+
     const handleScrollOptimized = () => {
-      if (isInView || (ref.current && Math.abs(ref.current.getBoundingClientRect().top) < window.innerHeight * 2.5)) {
-        throttledHandleScroll()
+      const now = Date.now()
+      if (now - lastScrollTime < throttleDelay && rafId) {
+        return
       }
+      lastScrollTime = now
+
+      if (rafId) {
+        cancelAnimationFrame(rafId)
+      }
+      
+      rafId = requestAnimationFrame(() => {
+        if (isInView || (ref.current && Math.abs(ref.current.getBoundingClientRect().top) < window.innerHeight * 2.5)) {
+          handleScroll()
+        }
+      })
     }
 
     window.addEventListener("scroll", handleScrollOptimized, { passive: true })
+    window.addEventListener("touchmove", handleScrollOptimized, { passive: true })
     handleScroll() // Initial call
 
     return () => {
       window.removeEventListener("scroll", handleScrollOptimized)
+      window.removeEventListener("touchmove", handleScrollOptimized)
+      if (rafId) {
+        cancelAnimationFrame(rafId)
+      }
       observer.disconnect()
     }
-  }, [throttledHandleScroll, isInView])
+  }, [handleScroll, isInView, isMobile])
 
   return (
     <div
       ref={ref}
-      className={cn(className)}
+      className={cn("smooth-parallax", className)}
       style={{
-        transform: `translateY(${offset}px) scale(${scale})`,
+        transform: isMobile ? "none" : `translate3d(0, ${offset}px, 0) scale(${scale})`,
         opacity,
-        transition: "opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
-        willChange: "opacity, transform",
+        transition: isMobile ? "opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1)" : "opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+        willChange: isMobile ? "opacity" : "opacity, transform",
       }}
     >
       {children}

@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Mail, Github, Linkedin, MapPin, Phone, Send } from "lucide-react"
+import { ParallaxSection, ParallaxText, FadeInSection } from "@/components/parallax-section"
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -19,8 +20,23 @@ export default function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission here
-    console.log("Form submitted:", formData)
+    
+    // Format message for WhatsApp
+    const whatsappMessage = `Hello! I'm interested in your services.
+
+Name: ${formData.name}
+Email: ${formData.email}
+
+Message:
+${formData.message}`
+    
+    // Encode the message for URL
+    const encodedMessage = encodeURIComponent(whatsappMessage)
+    
+    // Redirect to WhatsApp
+    const whatsappUrl = `https://wa.me/60187641741?text=${encodedMessage}`
+    window.open(whatsappUrl, '_blank')
+    
     // Reset form
     setFormData({ name: "", email: "", message: "" })
   }
@@ -39,7 +55,12 @@ export default function ContactPage() {
       value: "hello@safrplus.dev",
       href: "mailto:hello@safrplus.dev",
     },
- 
+    {
+      icon: Phone,
+      label: "Phone",
+      value: "+6 (018) 7641-741",
+      href: "https://wa.me/60187641741",
+    },
     {
       icon: MapPin,
       label: "Location",
@@ -72,20 +93,27 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold mb-4">Contact Us</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Ready to start your next project? We'd love to hear from you. Send us a message and we'll respond as soon as
-            possible.
-          </p>
-        </div>
+        {/* Header with Parallax */}
+        <ParallaxText speed={0.3} fadeIntensity={0.3}>
+          <FadeInSection delay={0.1} duration={0.8}>
+            <div className="text-center mb-16">
+              <h1 className="text-4xl font-bold mb-4">Contact Us</h1>
+              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+                Ready to start your next project? We'd love to hear from you. Send us a message and we'll respond as soon as
+                possible.
+              </p>
+            </div>
+          </FadeInSection>
+        </ParallaxText>
 
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Left Column - Contact Info & Social Links */}
-          <div className="space-y-6">
-            {/* Contact Information */}
-            <Card>
+          <ParallaxSection speed={0.2}>
+            <FadeInSection delay={0.2} duration={0.8}>
+              <div className="space-y-6">
+                {/* Contact Information */}
+                <ParallaxSection speed={0.15}>
+                  <Card>
               <CardHeader>
                 <CardTitle>Contact Information</CardTitle>
                 <CardDescription>Get in touch through any of these channels.</CardDescription>
@@ -112,10 +140,12 @@ export default function ContactPage() {
                   </div>
                 ))}
               </CardContent>
-            </Card>
+                  </Card>
+                </ParallaxSection>
 
-            {/* Social Links */}
-            <Card>
+                {/* Social Links */}
+                <ParallaxSection speed={0.15}>
+                  <Card>
               <CardHeader>
                 <CardTitle>Follow Us</CardTitle>
                 <CardDescription>Connect with us on social media and stay updated.</CardDescription>
@@ -139,15 +169,21 @@ export default function ContactPage() {
                   </a>
                 ))}
               </CardContent>
-            </Card>
-          </div>
+                  </Card>
+                </ParallaxSection>
+              </div>
+            </FadeInSection>
+          </ParallaxSection>
 
           {/* Center Column - Contact Form */}
-          <div className="lg:col-span-2">
-            <Card>
+          <ParallaxSection speed={0.25}>
+            <FadeInSection delay={0.3} duration={0.8}>
+              <div className="lg:col-span-2">
+                <ParallaxSection speed={0.1}>
+                  <Card>
               <CardHeader>
                 <CardTitle>Send us a message</CardTitle>
-                <CardDescription>Fill out the form below and we'll get back to you within 24 hours.</CardDescription>
+                <CardDescription>Fill out the form below and we'll open WhatsApp with your message ready to send.</CardDescription>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -190,7 +226,7 @@ export default function ContactPage() {
                   </div>
                   <Button type="submit" size="lg" className="w-full">
                     <Send className="mr-2 h-4 w-4" />
-                    Send Message
+                      Send via WhatsApp
                   </Button>
                 </form>
               </CardContent>

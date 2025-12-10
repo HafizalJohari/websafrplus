@@ -1,0 +1,98 @@
+{
+  "pages": {
+    "/_not-found": [
+      "static/chunks/webpack-828fd81fffaef196.js",
+      "static/chunks/fd9d1056-675714d4035eabd5.js",
+      "static/chunks/938-2e88b870b0ee3b46.js",
+      "static/chunks/main-app-8985af2b2ee38cd1.js",
+      "static/chunks/app/_not-found-4c9a4df036ef283c.js"
+    ],
+    "/layout": [
+      "static/chunks/webpack-828fd81fffaef196.js",
+      "static/chunks/fd9d1056-675714d4035eabd5.js",
+      "static/chunks/938-2e88b870b0ee3b46.js",
+      "static/chunks/main-app-8985af2b2ee38cd1.js",
+      "static/chunks/47-2757754b7c53d5b1.js",
+      "static/chunks/250-497fdecf24d828ab.js",
+      "static/chunks/881-a13218eb2706a14c.js",
+      "static/css/803795a4eb66b628.css",
+      "static/chunks/app/layout-60da92b288d0a2e6.js"
+    ],
+    "/clients/page": [
+      "static/chunks/webpack-828fd81fffaef196.js",
+      "static/chunks/fd9d1056-675714d4035eabd5.js",
+      "static/chunks/938-2e88b870b0ee3b46.js",
+      "static/chunks/main-app-8985af2b2ee38cd1.js",
+      "static/chunks/250-497fdecf24d828ab.js",
+      "static/chunks/749-705b5d2cb5485f67.js",
+      "static/chunks/app/clients/page-d665dc811a12287a.js"
+    ],
+    "/contact/page": [
+      "static/chunks/webpack-828fd81fffaef196.js",
+      "static/chunks/fd9d1056-675714d4035eabd5.js",
+      "static/chunks/938-2e88b870b0ee3b46.js",
+      "static/chunks/main-app-8985af2b2ee38cd1.js",
+      "static/chunks/47-2757754b7c53d5b1.js",
+      "static/chunks/app/contact/page-4c824ca167d0777f.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-828fd81fffaef196.js",
+      "static/chunks/fd9d1056-675714d4035eabd5.js",
+      "static/chunks/938-2e88b870b0ee3b46.js",
+      "static/chunks/main-app-8985af2b2ee38cd1.js",
+      "static/chunks/250-497fdecf24d828ab.js",
+      "static/chunks/749-705b5d2cb5485f67.js",
+      "static/chunks/app/page-b7bf24813fec1b9f.js"
+    ],
+    "/privacy/page": [
+      "static/chunks/webpack-828fd81fffaef196.js",
+      "static/chunks/fd9d1056-675714d4035eabd5.js",
+      "static/chunks/938-2e88b870b0ee3b46.js",
+      "static/chunks/main-app-8985af2b2ee38cd1.js",
+      "static/chunks/app/privacy/page-4ab01aa95acff2a5.js"
+    ],
+    "/about/page": [
+      "static/chunks/webpack-828fd81fffaef196.js",
+      "static/chunks/fd9d1056-675714d4035eabd5.js",
+      "static/chunks/938-2e88b870b0ee3b46.js",
+      "static/chunks/main-app-8985af2b2ee38cd1.js",
+      "static/chunks/47-2757754b7c53d5b1.js",
+      "static/chunks/749-705b5d2cb5485f67.js",
+      "static/chunks/app/about/page-2fa3c0bb5198e40d.js"
+    ],
+    "/projects/page": [
+      "static/chunks/webpack-828fd81fffaef196.js",
+      "static/chunks/fd9d1056-675714d4035eabd5.js",
+      "static/chunks/938-2e88b870b0ee3b46.js",
+      "static/chunks/main-app-8985af2b2ee38cd1.js",
+      "static/chunks/47-2757754b7c53d5b1.js",
+      "static/chunks/749-705b5d2cb5485f67.js",
+      "static/chunks/732-435020e17d309c50.js",
+      "static/chunks/app/projects/page-d27bfc0892743e96.js"
+    ],
+    "/services/page": [
+      "static/chunks/webpack-828fd81fffaef196.js",
+      "static/chunks/fd9d1056-675714d4035eabd5.js",
+      "static/chunks/938-2e88b870b0ee3b46.js",
+      "static/chunks/main-app-8985af2b2ee38cd1.js",
+      "static/chunks/250-497fdecf24d828ab.js",
+      "static/chunks/app/services/page-bf644a8895ecf544.js"
+    ],
+    "/background-beams-demo/page": [
+      "static/chunks/webpack-828fd81fffaef196.js",
+      "static/chunks/fd9d1056-675714d4035eabd5.js",
+      "static/chunks/938-2e88b870b0ee3b46.js",
+      "static/chunks/main-app-8985af2b2ee38cd1.js",
+      "static/chunks/47-2757754b7c53d5b1.js",
+      "static/chunks/732-435020e17d309c50.js",
+      "static/chunks/app/background-beams-demo/page-a083e7710b5b7b06.js"
+    ],
+    "/terms/page": [
+      "static/chunks/webpack-828fd81fffaef196.js",
+      "static/chunks/fd9d1056-675714d4035eabd5.js",
+      "static/chunks/938-2e88b870b0ee3b46.js",
+      "static/chunks/main-app-8985af2b2ee38cd1.js",
+      "static/chunks/app/terms/page-eb356372b4737ad5.js"
+    ]
+  }
+}

@@ -12,6 +12,7 @@ export default function AboutPage() {
       description: "Pushes the vision forward with deep experience in ICT, AI, and product strategy.",
       color: "from-blue-500 to-blue-600",
       icon: "H",
+      image: "/hafizal1.png",
       expertise: ["Product Strategy", "AI Integration", "Business Development"]
     },
     {
@@ -20,6 +21,7 @@ export default function AboutPage() {
       description: "Leads architecture and development — turning ideas into clean, efficient systems.",
       color: "from-purple-500 to-purple-600",
       icon: "K",
+      image: "/hafizal2.png",
       expertise: ["System Architecture", "Full-Stack Development", "DevOps"]
     },
     {
@@ -28,6 +30,7 @@ export default function AboutPage() {
       description: "Keeps operations sharp and finances future-ready.",
       color: "from-green-500 to-green-600",
       icon: "A",
+      image: "/hafizal3.png",
       expertise: ["Financial Planning", "Operations", "Strategic Growth"]
     },
   ]
@@ -146,8 +149,12 @@ export default function AboutPage() {
               <Card key={member.name} className="group hover:shadow-xl transition-all duration-300 border-0 bg-gradient-to-br from-background to-muted/30">
                 <CardHeader className="text-center pb-4">
                   <div className="flex justify-center mb-4">
-                    <Avatar className="h-20 w-20 group-hover:scale-110 transition-transform duration-300">
-                      <AvatarImage src={`/placeholder-user.jpg`} alt={member.name} />
+                    <Avatar className="h-[120px] w-[120px] group-hover:scale-110 transition-transform duration-300">
+                      <AvatarImage 
+                        src={member.image} 
+                        alt={member.name} 
+                        className="!aspect-auto object-fill"
+                      />
                       <AvatarFallback className={`text-2xl font-bold text-white bg-gradient-to-r ${member.color}`}>
                         {member.icon}
                       </AvatarFallback>

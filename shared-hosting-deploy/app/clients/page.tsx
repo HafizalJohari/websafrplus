@@ -8,12 +8,11 @@ import Image from "next/image"
 export default function ClientsPage() {
   const clients = [
     {
-      name: "Institut Dato' Onn",
+      name: "Institut Warisan Melaka",
       industry: "Education",
       description:
         "A prestigious educational institution dedicated to preserving and promoting Malaysian heritage and values through comprehensive academic programs.",
-      image:
-        "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202025-07-21%20at%2011.45.49%E2%80%AFAM.png-cxKCNnAZaE5i1oBvvSCZg5fEPh80eG.jpeg",
+      image: "/inswa.png",
       services: ["Web Development", "Content Management", "Digital Archive"],
       results: ["50% increase in online engagement", "Streamlined content management", "Enhanced user experience"],
       icon: GraduationCap,
@@ -192,7 +191,7 @@ export default function ClientsPage() {
                   <GraduationCap className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <p className="font-semibold">Institut Dato' Onn</p>
+                  <p className="font-semibold">Institut Warisan Melaka</p>
                   <p className="text-sm text-muted-foreground">Educational Institution</p>
                 </div>
               </div>

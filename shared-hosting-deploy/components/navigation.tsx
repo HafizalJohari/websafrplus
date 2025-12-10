@@ -5,17 +5,16 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Menu, X } from "lucide-react"
+import { Menu, X, Settings, FolderOpen, FileText, Users, User, Mail } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { cn } from "@/lib/utils"
 
 const navigation = [
-  { name: "Home", href: "/" },
-  { name: "Services", href: "/services" },
-  { name: "Projects", href: "/projects" },
-  { name: "Clients", href: "/clients" },
-  { name: "About", href: "/about" },
-  { name: "Contact", href: "/contact" },
+  { name: "Services", href: "/services", icon: Settings },
+  { name: "Projects", href: "/projects", icon: FolderOpen },
+  { name: "Clients", href: "/clients", icon: Users },
+  { name: "About", href: "/about", icon: User },
+  { name: "Contact", href: "/contact", icon: Mail },
 ]
 
 export function Navigation() {
@@ -70,26 +69,30 @@ export function Navigation() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-1">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={cn(
-                  "relative px-4 py-2 text-sm font-medium rounded-xl transition-all duration-200",
-                  "hover:bg-white/30 dark:hover:bg-white/10 hover:shadow-lg hover:shadow-black/5",
-                  "focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:ring-offset-2 focus:ring-offset-transparent",
-                  "backdrop-blur-sm",
-                  pathname === item.href 
-                    ? "text-blue-600 dark:text-blue-400 bg-blue-500/20 dark:bg-blue-500/10 shadow-lg shadow-blue-500/20" 
-                    : "text-gray-700/90 dark:text-gray-300/90 hover:text-gray-900 dark:hover:text-white"
-                )}
-              >
-                {item.name}
-                {pathname === item.href && (
-                  <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-blue-500 dark:bg-blue-400 rounded-full animate-pulse" />
-                )}
-              </Link>
-            ))}
+            {navigation.map((item) => {
+              const IconComponent = item.icon
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={cn(
+                    "relative px-4 py-2 text-sm font-medium rounded-xl transition-all duration-200",
+                    "hover:bg-white/30 dark:hover:bg-white/10 hover:shadow-lg hover:shadow-black/5",
+                    "focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:ring-offset-2 focus:ring-offset-transparent",
+                    "backdrop-blur-sm flex items-center space-x-2",
+                    pathname === item.href 
+                      ? "text-blue-600 dark:text-blue-400 bg-blue-500/20 dark:bg-blue-500/10 shadow-lg shadow-blue-500/20" 
+                      : "text-gray-700/90 dark:text-gray-300/90 hover:text-gray-900 dark:hover:text-white"
+                  )}
+                >
+                  <IconComponent className="h-4 w-4" />
+                  <span>{item.name}</span>
+                  {pathname === item.href && (
+                    <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-blue-500 dark:bg-blue-400 rounded-full animate-pulse" />
+                  )}
+                </Link>
+              )
+            })}
           </nav>
 
           {/* Desktop Actions */}
@@ -122,24 +125,28 @@ export function Navigation() {
                 className="w-[300px] sm:w-[400px] bg-white/95 dark:bg-black/95 backdrop-blur-2xl border-l border-white/20 dark:border-white/10"
               >
                 <div className="flex flex-col space-y-2 mt-8">
-                  {navigation.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onClick={() => setIsOpen(false)}
-                      className={cn(
-                        "text-lg font-medium transition-all duration-200 px-4 py-3 rounded-xl",
-                        "hover:bg-white/30 dark:hover:bg-white/10 hover:shadow-lg hover:shadow-black/5",
-                        "focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:ring-offset-2",
-                        "backdrop-blur-sm",
-                        pathname === item.href 
-                          ? "text-blue-600 dark:text-blue-400 bg-blue-500/20 dark:bg-blue-500/10 shadow-lg shadow-blue-500/20" 
-                          : "text-gray-700/90 dark:text-gray-300/90 hover:text-gray-900 dark:hover:text-white"
-                      )}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
+                  {navigation.map((item) => {
+                    const IconComponent = item.icon
+                    return (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        onClick={() => setIsOpen(false)}
+                        className={cn(
+                          "text-lg font-medium transition-all duration-200 px-4 py-3 rounded-xl",
+                          "hover:bg-white/30 dark:hover:bg-white/10 hover:shadow-lg hover:shadow-black/5",
+                          "focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:ring-offset-2",
+                          "backdrop-blur-sm flex items-center space-x-3",
+                          pathname === item.href 
+                            ? "text-blue-600 dark:text-blue-400 bg-blue-500/20 dark:bg-blue-500/10 shadow-lg shadow-blue-500/20" 
+                            : "text-gray-700/90 dark:text-gray-300/90 hover:text-gray-900 dark:hover:text-white"
+                        )}
+                      >
+                        <IconComponent className="h-5 w-5" />
+                        <span>{item.name}</span>
+                      </Link>
+                    )
+                  })}
                   <div className="pt-4 px-4">
                     <Button 
                       asChild 

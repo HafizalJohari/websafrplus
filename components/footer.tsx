@@ -1,5 +1,23 @@
 import Link from "next/link"
-import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react"
+import { Linkedin, Mail, MapPin, Phone, MessageCircle } from "lucide-react"
+
+// Facebook SVG Icon Component
+const FacebookIcon = ({ className }: { className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+  </svg>
+)
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -9,7 +27,7 @@ export function Footer() {
       { name: "About", href: "/about" },
       { name: "Services", href: "/services" },
       { name: "Projects", href: "/projects" },
-      { name: "Clients", href: "/clients" },
+      { name: "Blog", href: "/blog" },
       { name: "Contact", href: "/contact" },
     ],
     services: [
@@ -18,12 +36,19 @@ export function Footer() {
       { name: "Web & UI/UX Design", href: "/services#web-design" },
       { name: "System Integration", href: "/services#system-integration" },
     ],
+    changelog: [
+      { name: "All Changelogs", href: "/changelog" },
+      { name: "SAFR+ TRIONUS", href: "/changelog/safr-trionus" },
+      { name: "Branchly", href: "/changelog/branchly" },
+      { name: "LCLV", href: "/changelog/lclv" },
+    ],
     contact: [
       { name: "hello@safrplus.dev", href: "mailto:hello@safrplus.dev", icon: Mail },
       { name: "Remote & On-site", href: null, icon: MapPin },
+      { name: "Chat with AI", href: "https://answerly.chat/?0811f5aa-9152-418e-ad2a-c996f24bcca9", icon: MessageCircle },
     ],
     social: [
-      { name: "GitHub", href: "https://github.com/safrplus", icon: Github },
+      { name: "Facebook", href: "https://www.facebook.com/safrplus/", icon: FacebookIcon },
       { name: "LinkedIn", href: "https://www.linkedin.com/company/safr-plus/", icon: Linkedin },
       { name: "Email", href: "mailto:hello@safrplus.dev", icon: Mail },
     ],
@@ -34,7 +59,7 @@ export function Footer() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Footer Content */}
         <div className="py-12 lg:py-16">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
             {/* Company Info */}
             <div className="lg:col-span-1 space-y-6">
               <div className="flex items-center space-x-3">
@@ -69,8 +94,8 @@ export function Footer() {
               <ul className="space-y-3">
                 {footerLinks.company.map((item) => (
                   <li key={item.name}>
-                    <Link 
-                      href={item.href} 
+                    <Link
+                      href={item.href}
                       className="text-sm text-muted-foreground hover:text-primary transition-colors duration-200 block"
                     >
                       {item.name}
@@ -86,8 +111,25 @@ export function Footer() {
               <ul className="space-y-3">
                 {footerLinks.services.map((item) => (
                   <li key={item.name}>
-                    <Link 
-                      href={item.href} 
+                    <Link
+                      href={item.href}
+                      className="text-sm text-muted-foreground hover:text-primary transition-colors duration-200 block"
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Changelog Links */}
+            <div className="space-y-6">
+              <h3 className="font-semibold text-base">Changelog</h3>
+              <ul className="space-y-3">
+                {footerLinks.changelog.map((item) => (
+                  <li key={item.name}>
+                    <Link
+                      href={item.href}
                       className="text-sm text-muted-foreground hover:text-primary transition-colors duration-200 block"
                     >
                       {item.name}
@@ -105,8 +147,10 @@ export function Footer() {
                   <li key={item.name} className="flex items-start space-x-3">
                     <item.icon className="h-4 w-4 text-muted-foreground flex-shrink-0 mt-0.5" />
                     {item.href ? (
-                      <a 
-                        href={item.href} 
+                      <a
+                        href={item.href}
+                        target={item.href.startsWith("http") ? "_blank" : undefined}
+                        rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                         className="text-sm text-muted-foreground hover:text-primary transition-colors duration-200 block"
                       >
                         {item.name}
@@ -133,14 +177,14 @@ export function Footer() {
               </p>
             </div>
             <div className="flex space-x-6">
-              <Link 
-                href="/privacy" 
+              <Link
+                href="/privacy"
                 className="text-sm text-muted-foreground hover:text-primary transition-colors duration-200"
               >
                 Privacy Policy
               </Link>
-              <Link 
-                href="/terms" 
+              <Link
+                href="/terms"
                 className="text-sm text-muted-foreground hover:text-primary transition-colors duration-200"
               >
                 Terms of Service

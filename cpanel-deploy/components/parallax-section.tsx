@@ -4,6 +4,18 @@ import type React from "react"
 import { useEffect, useRef, useState, useCallback } from "react"
 import { cn } from "@/lib/utils"
 
+// Throttle function for better performance
+function throttle<T extends (...args: any[]) => any>(func: T, limit: number): T {
+  let inThrottle: boolean
+  return ((...args: any[]) => {
+    if (!inThrottle) {
+      func.apply(this, args)
+      inThrottle = true
+      setTimeout(() => inThrottle = false, limit)
+    }
+  }) as T
+}
+
 interface ParallaxSectionProps {
   children: React.ReactNode
   speed?: number
@@ -24,7 +36,7 @@ export function ParallaxSection({ children, speed = 0.5, className, fadeEffect =
     const scrolled = window.pageYOffset
     const viewportHeight = window.innerHeight
     
-    // Calculate parallax offset
+    // Calculate parallax offset with improved precision
     const elementTop = rect.top + scrolled
     const elementCenter = elementTop + rect.height / 2
     const viewportCenter = scrolled + viewportHeight / 2
@@ -34,17 +46,23 @@ export function ParallaxSection({ children, speed = 0.5, className, fadeEffect =
 
     // Enhanced fade effect with intersection observer
     if (fadeEffect) {
-      const fadeStart = elementTop - viewportHeight * 0.3
-      const fadeEnd = elementTop + rect.height + viewportHeight * 0.3
+      const fadeStart = elementTop - viewportHeight * 0.4
+      const fadeEnd = elementTop + rect.height + viewportHeight * 0.4
       const fadeDistance = fadeEnd - fadeStart
       const fadeProgress = Math.max(0, Math.min(1, (scrolled - fadeStart) / fadeDistance))
       
       // Smooth fade with easing
-      const easedProgress = 1 - Math.pow(1 - fadeProgress, 3)
-      const fadeOpacity = Math.sin(easedProgress * Math.PI) * 0.6 + 0.4
+      const easedProgress = 1 - Math.pow(1 - fadeProgress, 2)
+      const fadeOpacity = Math.sin(easedProgress * Math.PI) * 0.7 + 0.3
       setOpacity(fadeOpacity)
     }
   }, [speed, fadeEffect])
+
+  // Throttled scroll handler for better performance
+  const throttledHandleScroll = useCallback(
+    throttle(handleScroll, 16), // ~60fps
+    [handleScroll]
+  )
 
   useEffect(() => {
     // Intersection observer for better performance
@@ -54,7 +72,7 @@ export function ParallaxSection({ children, speed = 0.5, className, fadeEffect =
       },
       {
         threshold: 0.1,
-        rootMargin: "50px 0px -50px 0px",
+        rootMargin: "100px 0px -100px 0px",
       }
     )
 
@@ -64,8 +82,8 @@ export function ParallaxSection({ children, speed = 0.5, className, fadeEffect =
 
     // Only add scroll listener when element is in view or nearby
     const handleScrollOptimized = () => {
-      if (isInView || ref.current) {
-        handleScroll()
+      if (isInView || (ref.current && Math.abs(ref.current.getBoundingClientRect().top) < window.innerHeight * 2)) {
+        throttledHandleScroll()
       }
     }
 
@@ -76,7 +94,7 @@ export function ParallaxSection({ children, speed = 0.5, className, fadeEffect =
       window.removeEventListener("scroll", handleScrollOptimized)
       observer.disconnect()
     }
-  }, [handleScroll, isInView])
+  }, [throttledHandleScroll, isInView])
 
   return (
     <div
@@ -85,7 +103,7 @@ export function ParallaxSection({ children, speed = 0.5, className, fadeEffect =
       style={{
         transform: `translateY(${offset}px)`,
         opacity: fadeEffect ? opacity : 1,
-        transition: fadeEffect ? "opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1)" : "none",
+        transition: fadeEffect ? "opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1)" : "none",
         willChange: fadeEffect ? "opacity, transform" : "transform",
       }}
     >
@@ -117,7 +135,7 @@ export function ParallaxText({ children, speed = 0.5, className, fadeIntensity =
     const elementTop = rect.top + scrolled
     const elementHeight = rect.height
 
-    // Calculate parallax offset
+    // Calculate parallax offset with improved precision
     const elementCenter = elementTop + elementHeight / 2
     const viewportCenter = scrolled + viewportHeight / 2
     const distanceFromCenter = viewportCenter - elementCenter
@@ -125,8 +143,8 @@ export function ParallaxText({ children, speed = 0.5, className, fadeIntensity =
     setOffset(rate)
 
     // Enhanced fade and scale effects
-    const fadeStart = elementTop - viewportHeight * 0.5
-    const fadeEnd = elementTop + elementHeight + viewportHeight * 0.5
+    const fadeStart = elementTop - viewportHeight * 0.6
+    const fadeEnd = elementTop + elementHeight + viewportHeight * 0.6
     const fadeDistance = fadeEnd - fadeStart
     const fadeProgress = Math.max(0, Math.min(1, (scrolled - fadeStart) / fadeDistance))
 
@@ -136,9 +154,15 @@ export function ParallaxText({ children, speed = 0.5, className, fadeIntensity =
     setOpacity(fadeOpacity)
 
     // Subtle scale effect
-    const scaleEffect = Math.sin(easedProgress * Math.PI) * 0.05 + 0.98
+    const scaleEffect = Math.sin(easedProgress * Math.PI) * 0.03 + 0.99
     setScale(scaleEffect)
   }, [speed, fadeIntensity])
+
+  // Throttled scroll handler for better performance
+  const throttledHandleScroll = useCallback(
+    throttle(handleScroll, 16), // ~60fps
+    [handleScroll]
+  )
 
   useEffect(() => {
     // Intersection observer for better performance
@@ -148,7 +172,7 @@ export function ParallaxText({ children, speed = 0.5, className, fadeIntensity =
       },
       {
         threshold: 0.1,
-        rootMargin: "100px 0px -100px 0px",
+        rootMargin: "150px 0px -150px 0px",
       }
     )
 
@@ -158,8 +182,8 @@ export function ParallaxText({ children, speed = 0.5, className, fadeIntensity =
 
     // Only add scroll listener when element is in view or nearby
     const handleScrollOptimized = () => {
-      if (isInView || ref.current) {
-        handleScroll()
+      if (isInView || (ref.current && Math.abs(ref.current.getBoundingClientRect().top) < window.innerHeight * 2.5)) {
+        throttledHandleScroll()
       }
     }
 
@@ -170,7 +194,7 @@ export function ParallaxText({ children, speed = 0.5, className, fadeIntensity =
       window.removeEventListener("scroll", handleScrollOptimized)
       observer.disconnect()
     }
-  }, [handleScroll, isInView])
+  }, [throttledHandleScroll, isInView])
 
   return (
     <div
@@ -179,7 +203,7 @@ export function ParallaxText({ children, speed = 0.5, className, fadeIntensity =
       style={{
         transform: `translateY(${offset}px) scale(${scale})`,
         opacity,
-        transition: "opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)",
+        transition: "opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
         willChange: "opacity, transform",
       }}
     >

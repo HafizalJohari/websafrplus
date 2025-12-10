@@ -1,143 +1,172 @@
-# 🚀 cPanel Deployment Guide for SafrPlus Website
+# cPanel Node.js Deployment Guide for SafrPlus Website
 
-## 📋 Prerequisites
-- cPanel hosting account with Node.js support
-- Access to cPanel control panel
-- Your domain: `safrplus.dev`
+This guide will walk you through deploying your Next.js application to cPanel using Node.js.
 
-## 📤 Step-by-Step cPanel Deployment
+## Prerequisites
 
-### Step 1: Prepare Your Files
-1. **Zip the `cpanel-deploy` folder** from your local machine
-2. **Upload the zip file** to your cPanel File Manager
-3. **Extract the files** in your `public_html` directory
+Before starting, ensure your hosting provider has installed:
+- **ea-apache24-mod-passenger** (for Passenger support)
+- **ea-apache24-mod_env** 
+- **ea-nodejs20** (or ea-nodejs18/ea-nodejs22)
 
-### Step 2: Access cPanel Node.js Setup
-1. **Login to your cPanel**
-2. **Find "Setup Node.js App"** in the Software section
+Contact your hosting provider if these packages are not available.
+
+## Step 1: Prepare Your Application
+
+1. **Upload the cPanel-deploy folder** to your cPanel file manager
+2. **Extract the files** in your public_html directory or a subdirectory
+3. **Ensure the start.sh script is executable** (should already be done)
+
+## Step 2: Access cPanel Node.js App Manager
+
+1. **Log into your cPanel account**
+2. **Navigate to "Node.js App Manager"** (usually in the "Software" section)
 3. **Click "Create Application"**
 
-### Step 3: Configure Node.js Application
+## Step 3: Configure Your Node.js Application
 
-Fill in the configuration exactly as follows:
+Fill in the following details:
 
-| **Field** | **Value** |
-|-----------|-----------|
-| **Node.js version** | `22.16.0 (recommended)` |
-| **Application mode** | `Production` |
-| **Application root** | `/home/safrplus/public_html/cpanel-deploy` |
-| **Application URL** | `safrplus.dev` |
-| **Application startup file** | `npm start` |
-
-**Important Notes:**
-- Replace `username` with your actual cPanel username (safrplus)
-- The path should point to where you extracted the `cpanel-deploy` folder
-- Make sure the folder path is correct
-
-### Step 4: Install Dependencies
-After creating the Node.js app, you may need to install dependencies:
-
-1. **Go to "Terminal" in cPanel** (if available)
-2. **Navigate to your app directory:**
-   ```bash
-   cd public_html/cpanel-deploy
-   ```
-3. **Install dependencies:**
-   ```bash
-   npm install --production
-   ```
-
-### Step 5: Build the Application
-1. **In the Terminal, run:**
-   ```bash
-   npm run build
-   ```
-
-### Step 6: Start the Application
-1. **Go back to "Setup Node.js App"**
-2. **Find your application**
-3. **Click "Start" or "Restart"**
-
-## 🔧 cPanel-Specific Configuration
+### Basic Configuration
+- **Node.js version**: Select the latest available (20.x recommended)
+- **Application mode**: Production
+- **Application root**: `/home/username/public_html/your-app-folder`
+- **Application URL**: `yourdomain.com` (or subdomain)
+- **Application startup file**: `start.sh`
+- **Passenger port**: Leave default (usually 3000)
 
 ### Environment Variables
-If your cPanel supports environment variables, set:
-- `NODE_ENV=production`
-- `PORT=3000` (or the port assigned by cPanel)
+Add these environment variables:
+```
+NODE_ENV=production
+PORT=3000
+```
 
-### File Permissions
-Make sure these files have proper permissions:
-- `start.sh`: 755 (executable)
-- All other files: 644
+### Advanced Settings
+- **Passenger app type**: Node.js
+- **Passenger app environment**: Production
+- **Passenger app group**: Your username
+- **Passenger app user**: Your username
 
-## 🌐 Access Your Website
+## Step 4: Deploy Your Application
 
-Once deployed, your website will be available at:
-**https://safrplus.dev**
+1. **Click "Create"** to deploy your application
+2. **Wait for the deployment to complete** (this may take a few minutes)
+3. **Check the application status** - it should show as "Running"
 
-## 🔧 Troubleshooting
+## Step 5: Configure Domain/Subdomain
 
-### Common cPanel Issues:
+### Option A: Deploy to Root Domain
+1. **Point your domain** to the application directory
+2. **Update DNS settings** if necessary
+3. **Configure .htaccess** for proper routing
 
-#### 1. Application Won't Start
-- **Check the Application Root path** - it must be exact
-- **Verify Node.js version** is 18+ (22.16.0 is perfect)
-- **Check cPanel error logs** in "Error Log" section
+### Option B: Deploy to Subdomain
+1. **Create a subdomain** in cPanel (e.g., app.yourdomain.com)
+2. **Point the subdomain** to your application directory
+3. **Update the application URL** in Node.js App Manager
 
-#### 2. Port Issues
-- cPanel may assign a specific port
-- Check the Node.js app configuration for the assigned port
-- Update your application URL if needed
+## Step 6: Test Your Application
 
-#### 3. File Permission Errors
-- Use cPanel File Manager to set permissions
-- `start.sh` should be executable (755)
-- Other files should be readable (644)
+1. **Visit your domain/subdomain** to verify the application is running
+2. **Check for any errors** in the cPanel error logs
+3. **Test all major functionality** (navigation, forms, etc.)
 
-#### 4. Build Errors
-- Make sure all files were uploaded correctly
-- Check that `package.json` is in the root directory
-- Verify Node.js version compatibility
+## Troubleshooting Common Issues
 
-#### 5. Routing Issues
-- The `.htaccess` file handles Next.js routing
-- Make sure it was uploaded correctly
-- Check if your hosting supports `.htaccess` files
+### Application Won't Start
+1. **Check the error logs** in cPanel
+2. **Verify Node.js version** compatibility
+3. **Ensure all dependencies** are installed
+4. **Check file permissions** (755 for directories, 644 for files)
 
-### cPanel Error Logs
-1. **Go to "Error Log" in cPanel**
-2. **Look for Node.js related errors**
-3. **Check the timestamp** to match your deployment time
+### Static Files Not Loading
+1. **Verify .htaccess** is in the correct location
+2. **Check file paths** in your application
+3. **Ensure proper MIME types** are configured
 
-## 📞 cPanel Support
+### Routing Issues
+1. **Verify .htaccess** configuration
+2. **Check Next.js configuration** (next.config.mjs)
+3. **Ensure proper base path** configuration
 
-If you encounter issues:
-1. **Check your hosting provider's Node.js documentation**
-2. **Contact your hosting provider's support**
-3. **Verify your cPanel plan includes Node.js support**
+### Performance Issues
+1. **Enable compression** in .htaccess
+2. **Configure caching** for static assets
+3. **Optimize images** and assets
+4. **Consider using a CDN** for static files
 
-## 🎯 Alternative: Static Export (If Node.js Fails)
+## File Structure After Deployment
 
-If Node.js deployment doesn't work, you can create a static export:
+```
+public_html/
+├── your-app-folder/
+│   ├── app/                    # Next.js app directory
+│   ├── components/             # React components
+│   ├── lib/                    # Utility functions
+│   ├── public/                 # Static assets
+│   ├── styles/                 # Global styles
+│   ├── .htaccess              # Apache configuration
+│   ├── next.config.mjs        # Next.js configuration
+│   ├── package.json           # Dependencies
+│   ├── start.sh               # Startup script
+│   └── tsconfig.json          # TypeScript configuration
+```
 
-1. **Update `next.config.mjs`:**
-   ```javascript
-   const nextConfig = {
-     output: 'export',
-     trailingSlash: true,
-     images: {
-       unoptimized: true
-     }
-   }
-   ```
+## Maintenance and Updates
 
-2. **Build static files:**
-   ```bash
-   npm run build
-   ```
+### Updating Your Application
+1. **Upload new files** to your application directory
+2. **Restart the application** in Node.js App Manager
+3. **Clear cache** if necessary
 
-3. **Upload the `out` folder** to your `public_html`
+### Monitoring
+1. **Check application logs** regularly
+2. **Monitor resource usage** in cPanel
+3. **Set up error notifications** if available
+
+### Backup Strategy
+1. **Regular backups** of your application files
+2. **Database backups** (if applicable)
+3. **Configuration backups** (package.json, etc.)
+
+## Security Considerations
+
+1. **Keep dependencies updated** regularly
+2. **Use HTTPS** for all traffic
+3. **Implement proper security headers**
+4. **Regular security audits** of your application
+5. **Monitor for suspicious activity**
+
+## Performance Optimization
+
+1. **Enable gzip compression**
+2. **Optimize images** and assets
+3. **Use CDN** for static content
+4. **Implement caching strategies**
+5. **Monitor and optimize database queries** (if applicable)
+
+## Support and Resources
+
+- **cPanel Documentation**: https://docs.cpanel.net/
+- **Node.js Documentation**: https://nodejs.org/docs/
+- **Next.js Documentation**: https://nextjs.org/docs
+- **Hosting Provider Support**: Contact your hosting provider for specific issues
+
+## Emergency Procedures
+
+### Application Down
+1. **Check Node.js App Manager** status
+2. **Restart the application**
+3. **Check error logs**
+4. **Contact hosting support** if issues persist
+
+### Data Loss
+1. **Restore from backup**
+2. **Check file permissions**
+3. **Verify application configuration**
+4. **Contact hosting support** for assistance
 
 ---
 
-**Note**: This guide is specifically optimized for cPanel hosting environments. The deployment package includes all necessary files and configurations for successful cPanel deployment. 
+**Note**: This guide assumes you have basic familiarity with cPanel and web hosting. If you encounter issues, contact your hosting provider's support team for assistance. 

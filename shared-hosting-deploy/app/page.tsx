@@ -196,18 +196,18 @@ export default function HomePage() {
             </div>
 
             <div className="grid md:grid-cols-3 gap-8 mb-12">
-              {/* Institut Dato' Onn */}
+              {/* Institut Warisan Melaka */}
               <div className="group relative overflow-hidden rounded-lg bg-muted hover:shadow-lg transition-all duration-300">
                 <div className="aspect-video relative">
                   <Image
-                    src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202025-07-21%20at%2011.45.49%E2%80%AFAM.png-cxKCNnAZaE5i1oBvvSCZg5fEPh80eG.jpeg"
-                    alt="Institut Dato' Onn Website"
+                    src="/inswa.png"
+                    alt="Institut Warisan Melaka Website"
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300" />
                   <div className="absolute bottom-4 left-4 text-white">
-                    <h3 className="font-semibold text-lg">Institut Dato' Onn</h3>
+                    <h3 className="font-semibold text-lg">Institut Warisan Melaka</h3>
                     <p className="text-sm opacity-90">Educational Institution</p>
                   </div>
                 </div>
