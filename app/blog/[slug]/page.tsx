@@ -5,9 +5,810 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft, Calendar, Clock, User, Share2, BookOpen, Tag } from "lucide-react"
 import Link from "next/link"
+import { BlogImageModal } from "@/components/blog-image-modal"
 
 // Mock blog post data - replace with real data from your CMS or API
 const blogPosts = {
+  "bila-sejarah-bertemu-teknologi": {
+    id: -5,
+    title: "Bila Sejarah Bertemu Teknologi: Bukan Sekadar Coding",
+    excerpt: "Minggu lepas, team SAFR+ masuk ke bilik arkib sebuah agensi kerajaan. Klien tanya, 'Boleh ke AI baca tulisan tangan lama ni?' Kami guna OCR & AI Recognition untuk convert fail fizikal ke digital assets yang boleh dicari dalam 0.5 saat.",
+    content: `
+      <div class="bg-gradient-to-r from-amber-900/20 via-yellow-900/20 to-amber-900/20 rounded-lg p-8 mb-8 border-2 border-amber-500/20">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6 text-center">
+          Bila Sejarah Bertemu Teknologi: Bukan Sekadar Coding
+        </h1>
+      </div>
+
+      <div class="text-center mb-8">
+        <p class="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mb-6 italic">
+          "Minggu lepas, team SAFR+ masuk ke bilik arkib sebuah agensi kerajaan."
+        </p>
+        <p class="text-lg text-gray-600 dark:text-gray-400">
+          Bau kertas lama menusuk hidung. Beribu-ribu fail tersusun, sebahagiannya merekodkan sejarah penting negeri 
+          yang mungkin tak akan dapat ganti kalau hilang atau rosak.
+        </p>
+      </div>
+
+      <div class="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 rounded-lg p-6 mb-8">
+        <div class="flex items-start gap-4">
+          <div class="text-3xl">💬</div>
+          <div>
+            <p class="text-lg font-semibold text-blue-900 dark:text-blue-100 mb-2">
+              Klien tanya saya,
+            </p>
+            <p class="text-xl text-blue-800 dark:text-blue-200 mb-4 italic">
+              "Pihak SAFR+, boleh ke AI baca tulisan tangan lama ni?"
+            </p>
+            <p class="text-lg font-semibold text-blue-900 dark:text-blue-100 mb-2">
+              Saya senyum dan jawab,
+            </p>
+            <p class="text-xl text-blue-800 dark:text-blue-200 italic">
+              "AI bukan sekadar baca, Tuan. Kita hidupkan semula data ni."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 mb-8">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+          Cabaran Projek Ini Bukan Pada Menulis Kod
+        </h2>
+        <p class="text-lg text-gray-700 dark:text-gray-300 mb-4">
+          Cabaran projek ni bukan pada menulis kod Next.js atau setup database. 
+          Cabaran sebenar adalah macam mana nak pastikan <strong class="text-amber-600 dark:text-amber-400">'roh' data tu kekal</strong> 
+          bila dipindahkan ke alam digital.
+        </p>
+        <p class="text-lg text-gray-700 dark:text-gray-300">
+          Kami guna <strong class="text-blue-600 dark:text-blue-400">OCR & AI Recognition</strong> untuk convert fail fizikal ke 
+          digital assets yang boleh dicari (searchable) dalam <strong class="text-green-600 dark:text-green-400">0.5 saat</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-red-50 dark:bg-red-900/20 border-2 border-red-200 dark:border-red-800 rounded-lg p-6">
+          <h3 class="text-xl font-semibold text-red-900 dark:text-red-100 mb-4 flex items-center gap-2">
+            <span class="text-2xl">📄</span> Sebelum Digitalisasi
+          </h3>
+          <ul class="text-red-800 dark:text-red-200 space-y-2">
+            <li>• Beribu-ribu fail fizikal berdebu</li>
+            <li>• Risiko hilang atau rosak</li>
+            <li>• Susah nak cari dokumen spesifik</li>
+            <li>• Masa lama untuk akses</li>
+            <li>• Tulisan tangan sukar dibaca</li>
+            <li>• Sejarah terperangkap dalam kertas</li>
+          </ul>
+        </div>
+
+        <div class="bg-green-50 dark:bg-green-900/20 border-2 border-green-200 dark:border-green-800 rounded-lg p-6">
+          <h3 class="text-xl font-semibold text-green-900 dark:text-green-100 mb-4 flex items-center gap-2">
+            <span class="text-2xl">💾</span> Selepas Digitalisasi
+          </h3>
+          <ul class="text-green-800 dark:text-green-200 space-y-2">
+            <li>• Semua fail dalam format digital</li>
+            <li>• Backup selamat & mudah</li>
+            <li>• Search dalam 0.5 saat</li>
+            <li>• Akses dari mana-mana</li>
+            <li>• OCR baca tulisan tangan</li>
+            <li>• Sejarah di hujung jari</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-amber-600 to-yellow-600 rounded-lg p-8 text-white text-center mb-8">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+          Daripada berdebu di rak, kini sejarah berada di hujung jari.
+        </h2>
+      </div>
+
+      <div class="bg-gray-900 dark:bg-gray-950 text-white rounded-lg p-8 mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold mb-6 text-center">
+          Bagi kami di SAFR+, teknologi bukan cuma pasal speed.
+        </h2>
+        <p class="text-xl md:text-2xl text-center mb-6">
+          Ia pasal <span class="text-amber-400 font-bold">preservation</span>.
+        </p>
+        <p class="text-lg text-center opacity-90">
+          Memastikan apa yang bernilai hari ini, kekal relevan untuk masa depan.
+        </p>
+      </div>
+
+      <div class="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 rounded-lg p-6 mb-8">
+        <h3 class="text-xl font-semibold text-blue-900 dark:text-blue-100 mb-3">
+          🔧 Teknologi Yang Kami Gunakan:
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-blue-800 dark:text-blue-200">
+          <ul class="space-y-2">
+            <li>✅ <strong>OCR (Optical Character Recognition)</strong> - Baca teks dari imej</li>
+            <li>✅ <strong>AI Handwriting Recognition</strong> - Baca tulisan tangan</li>
+            <li>✅ <strong>Document Classification</strong> - Kategorikan dokumen automatik</li>
+            <li>✅ <strong>Search Engine Integration</strong> - Cari dalam 0.5 saat</li>
+          </ul>
+          <ul class="space-y-2">
+            <li>✅ <strong>Metadata Extraction</strong> - Extract maklumat penting</li>
+            <li>✅ <strong>Digital Preservation</strong> - Simpan format yang tahan lama</li>
+            <li>✅ <strong>Cloud Storage</strong> - Backup selamat & mudah akses</li>
+            <li>✅ <strong>Access Control</strong> - Kawalan akses yang selamat</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 rounded-lg p-6 mb-8">
+        <h3 class="text-xl font-semibold text-yellow-900 dark:text-yellow-100 mb-2">
+          💡 Use Cases untuk Digitalisasi Arkib:
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-yellow-800 dark:text-yellow-200">
+          <ul class="space-y-2">
+            <li>• Agensi kerajaan & arkib negara</li>
+            <li>• Perpustakaan & muzium</li>
+            <li>• Syarikat dengan rekod lama</li>
+            <li>• Organisasi dengan sejarah panjang</li>
+          </ul>
+          <ul class="space-y-2">
+            <li>• Hospital dengan rekod pesakit lama</li>
+            <li>• Sekolah & universiti</li>
+            <li>• Syarikat insurans dengan polisi lama</li>
+            <li>• Organisasi keagamaan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg p-8 text-center text-white">
+        <h2 class="text-2xl md:text-3xl font-bold mb-4">
+          Organisasi anda ada "harta karun" data yang masih terperangkap dalam fail kertas?
+        </h2>
+        <p class="text-lg mb-6 opacity-90">
+          Jom discuss, kita bincang macam mana nak selamatkan legasi anda.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <a 
+            href="/contact" 
+            class="inline-flex items-center px-8 py-4 bg-white text-purple-600 rounded-lg hover:bg-gray-100 transition-colors font-bold text-lg shadow-lg"
+          >
+            Hubungi Kami Sekarang
+          </a>
+          <a 
+            href="/services" 
+            class="inline-flex items-center px-8 py-4 bg-transparent border-2 border-white text-white rounded-lg hover:bg-white/10 transition-colors font-bold text-lg"
+          >
+            Lihat Solusi Kami
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 bg-gray-50 dark:bg-gray-800 rounded-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">
+          🏷️ Tags:
+        </h3>
+        <div class="flex flex-wrap gap-3">
+          <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 rounded-full font-semibold">DigitalTransformation</span>
+          <span class="px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 rounded-full font-semibold">SAFRPlus</span>
+          <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-200 rounded-full font-semibold">TechForGood</span>
+          <span class="px-4 py-2 bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200 rounded-full font-semibold">LegacyPreservation</span>
+          <span class="px-4 py-2 bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-200 rounded-full font-semibold">SystemIntegration</span>
+        </div>
+      </div>
+    `,
+    author: "SAFR+ Team",
+    date: "2025-01-20",
+    readTime: "5 min read",
+    category: "AI & Innovation",
+    image: "/archive.jpg",
+    tags: ["DigitalTransformation", "SAFRPlus", "TechForGood", "LegacyPreservation", "SystemIntegration", "OCR", "AI", "Archive"]
+  },
+  "midnight-automation-n8n-workflow": {
+    id: -4,
+    title: "PUKUL 3 PAGI: MASA ANDA TIDUR, 'STAF' NI TENGAH BUAT KERJA.",
+    excerpt: "Suasana gelap, ofis sunyi. Tapi nampak tak cahaya biru kat skrin tu? Itu tandanya bisnes sedang berjalan autopilot. Dengan SAFR+ Automation, kami tukar 2 jam kerja manual jadi 2 saat kerja robot.",
+    content: `
+      <div class="bg-gradient-to-r from-gray-900 via-blue-900 to-gray-900 rounded-lg p-8 mb-8 text-white text-center">
+        <h1 class="text-3xl md:text-4xl font-bold mb-4">
+          PUKUL 3 PAGI: MASA ANDA TIDUR, 'STAF' NI TENGAH BUAT KERJA.
+        </h1>
+        <p class="text-xl opacity-90">
+          Suasana gelap, ofis sunyi. Tapi nampak tak cahaya biru kat skrin tu? 
+          Itu tandanya bisnes sedang berjalan autopilot.
+        </p>
+      </div>
+
+      <div class="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 rounded-lg p-6 mb-8">
+        <p class="text-lg text-gray-700 dark:text-gray-300 mb-4">
+          Pada ketika ini, satu workflow <strong class="text-blue-600 dark:text-blue-400">n8n</strong> sedang beraksi pantas tanpa henti. 
+          Cuba perhati rantaian tugas yang dia buat dalam masa <strong class="text-blue-600 dark:text-blue-400">0.5 saat</strong>:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-6">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="text-3xl">📩</div>
+            <div>
+              <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                Gmail Trigger
+              </h3>
+              <p class="text-gray-600 dark:text-gray-300">
+                Ada emel masuk dari pelanggan (mungkin order baru atau aduan).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-6">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="text-3xl">🧠</div>
+            <div>
+              <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                OpenAI API
+              </h3>
+              <p class="text-gray-600 dark:text-gray-300">
+                AI terus 'baca' emel tu, fahamkan isi dia, dan draft jawapan automatik yang sopan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-6">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="text-3xl">📊</div>
+            <div>
+              <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                Google Sheets Update
+              </h3>
+              <p class="text-gray-600 dark:text-gray-300">
+                Data pelanggan tadi terus direkod masuk database. Tak payah copy-paste manual.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 rounded-lg p-6">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="text-3xl">✈️</div>
+            <div>
+              <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                Telegram Notification
+              </h3>
+              <p class="text-gray-600 dark:text-gray-300">
+                Ting! Notifikasi masuk terus ke telefon bos. "Bos, order baru masuk. AI dah setelkan."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 rounded-lg p-6 mb-8">
+        <h3 class="text-xl font-semibold text-red-900 dark:text-red-100 mb-4">
+          Bayangkan kalau manusia nak buat semua ni manual?
+        </h3>
+        <div class="space-y-2 text-red-800 dark:text-red-200">
+          <p>Buka emel ➡️ Baca ➡️ Fikir ayat reply ➡️ Buka Excel ➡️ Taip data ➡️ WhatsApp bos.</p>
+          <p class="font-semibold">Makan masa 15 minit. Kalau 10 emel? Dah buang 2 jam.</p>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-green-600 to-blue-600 rounded-lg p-8 text-white text-center mb-8">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+          Dengan SAFR+ Automation, kami tukar 2 jam kerja manual jadi 2 saat kerja robot.
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <div class="bg-white/10 rounded-lg p-4">
+            <div class="text-4xl mb-2">⏰</div>
+            <p class="text-lg font-semibold">Manual: 2 jam</p>
+            <p class="text-sm opacity-80">10 emel × 15 minit</p>
+          </div>
+          <div class="bg-white/10 rounded-lg p-4">
+            <div class="text-4xl mb-2">⚡</div>
+            <p class="text-lg font-semibold">Automation: 2 saat</p>
+            <p class="text-sm opacity-80">10 emel × 0.2 saat</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-purple-500/10 via-blue-500/10 to-purple-500/10 rounded-lg p-8 mb-8 border-2 border-purple-500/20">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4 text-center">
+          Staf anda tak perlu jadi robot. Biar robot jadi robot.
+        </h2>
+        <p class="text-lg text-gray-600 dark:text-gray-300 text-center mb-6">
+          Staf boleh fokus buat sales, buat strategi, buat relationship dengan pelanggan. 
+          Biar robot handle repetitive tasks yang membosankan.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <div class="bg-white dark:bg-gray-800 rounded-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">
+              ❌ Tanpa Automation
+            </h3>
+            <ul class="text-gray-600 dark:text-gray-300 space-y-2 text-sm">
+              <li>• Staf jadi robot - buat kerja repetitive</li>
+              <li>• Masa terbuang untuk admin tasks</li>
+              <li>• Kurang masa untuk sales & growth</li>
+              <li>• Burnout & low morale</li>
+            </ul>
+          </div>
+          <div class="bg-white dark:bg-gray-800 rounded-lg p-6">
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">
+              ✅ Dengan SAFR+ Automation
+            </h3>
+            <ul class="text-gray-600 dark:text-gray-300 space-y-2 text-sm">
+              <li>• Staf fokus pada high-value work</li>
+              <li>• Robot handle repetitive tasks</li>
+              <li>• Lebih masa untuk sales & strategy</li>
+              <li>• Higher productivity & job satisfaction</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 rounded-lg p-6 mb-8">
+        <h3 class="text-xl font-semibold text-yellow-900 dark:text-yellow-100 mb-2">
+          💡 Workflow Automation Boleh Buat Apa?
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-yellow-800 dark:text-yellow-200">
+          <ul class="space-y-2">
+            <li>✅ Auto reply customer emails</li>
+            <li>✅ Auto update CRM & database</li>
+            <li>✅ Auto send notifications & alerts</li>
+            <li>✅ Auto generate reports</li>
+          </ul>
+          <ul class="space-y-2">
+            <li>✅ Auto process orders</li>
+            <li>✅ Auto sync data across platforms</li>
+            <li>✅ Auto schedule & reminders</li>
+            <li>✅ Auto data validation & cleanup</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg p-8 text-center text-white">
+        <h2 class="text-2xl md:text-3xl font-bold mb-4">
+          Nak kami lukiskan map automasi macam ni untuk bisnes anda?
+        </h2>
+        <p class="text-lg mb-6 opacity-90">
+          Komen "N8N" kat bawah, team saya akan DM anda solusi untuk bisnes anda.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <a 
+            href="/contact" 
+            class="inline-flex items-center px-8 py-4 bg-white text-blue-600 rounded-lg hover:bg-gray-100 transition-colors font-bold text-lg shadow-lg"
+          >
+            Hubungi Kami Sekarang
+          </a>
+          <a 
+            href="/services" 
+            class="inline-flex items-center px-8 py-4 bg-transparent border-2 border-white text-white rounded-lg hover:bg-white/10 transition-colors font-bold text-lg"
+          >
+            Lihat Solusi Automation
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 bg-gray-50 dark:bg-gray-800 rounded-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">
+          🔧 Teknologi Yang Kami Gunakan:
+        </h3>
+        <div class="flex flex-wrap gap-3">
+          <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 rounded-full font-semibold">n8n</span>
+          <span class="px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 rounded-full font-semibold">OpenAI API</span>
+          <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-800 dark:text-purple-200 rounded-full font-semibold">Workflow Automation</span>
+          <span class="px-4 py-2 bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-200 rounded-full font-semibold">AI Integration</span>
+          <span class="px-4 py-2 bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-200 rounded-full font-semibold">SAFRPlus</span>
+        </div>
+      </div>
+    `,
+    author: "SAFR+ Team",
+    date: "2025-01-19",
+    readTime: "4 min read",
+    category: "AI & Innovation",
+    image: "/n8n.jpg",
+    tags: ["n8n", "Automation", "BusinessEfficiency", "SAFRPlus", "AIWorkflow", "midnighthustle", "Workflow Automation"]
+  },
+  "stop-burning-cash-automate-your-business": {
+    id: -3,
+    title: "STOP BURNING CASH. AUTOMATE YOUR BUSINESS.",
+    excerpt: "Ramai CEO bangga cakap pakai Excel je untuk jimat kos. Tapi bila kira balik, kos manual mereka 3x ganda lebih mahal dari harga sistem automasi! SAFR+ Technology: AUTOMATE OR EVAPORATE.",
+    content: `
+      <div class="text-center mb-8">
+        <p class="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mb-6 italic">
+          "Ramai CEO datang jumpa saya, bangga cakap: 'Tuan, kami jimat kos. Kami pakai Excel je, tak payah sistem mahal.'"
+        </p>
+        <p class="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mb-8">
+          "Saya senyum je. Lepas tu saya tanya..."
+        </p>
+      </div>
+
+      <div class="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 rounded-lg p-6 mb-8">
+        <h2 class="text-2xl font-bold text-red-900 dark:text-red-100 mb-4">
+          Dua Soalan Yang Buat Mereka Terdiam:
+        </h2>
+        <div class="space-y-4">
+          <div class="flex items-start gap-3">
+            <span class="text-2xl">💸</span>
+            <div>
+              <p class="text-lg font-semibold text-red-900 dark:text-red-100 mb-1">
+                "Berapa jam manager gaji RM5,000 awak habiskan masa untuk compile report tu?"
+              </p>
+              <p class="text-red-800 dark:text-red-200">
+                Bayangkan: Manager gaji RM5,000/bulan = RM31.25/jam. Kalau habiskan 20 jam/bulan untuk manual reporting, 
+                itu dah RM625/bulan. Setahun? RM7,500 hangus untuk kerja yang boleh automasi.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-2xl">📉</span>
+            <div>
+              <p class="text-lg font-semibold text-red-900 dark:text-red-100 mb-1">
+                "Berapa banyak sales tercicir sebab staff lupa follow up?"
+              </p>
+              <p class="text-red-800 dark:text-red-200">
+                Setiap lead yang tercicir = potensi revenue hilang. Kalau 10 leads/bulan tercicir, 
+                dan setiap lead worth RM1,000, itu dah RM10,000/bulan = RM120,000/tahun hilang!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-red-600 to-orange-600 rounded-lg p-8 text-white mb-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+          Bila kira balik, kos manual mereka 3x ganda lebih mahal dari harga satu sistem automasi!
+        </h2>
+        <p class="text-xl opacity-90">
+          Ini realiti bisnes anda kalau masih degil nak kekal cara lama.
+        </p>
+      </div>
+
+      <div class="bg-gray-900 dark:bg-gray-950 text-white rounded-lg p-8 mb-8">
+        <p class="text-xl md:text-2xl mb-6 text-center">
+          Duit untung yang sepatutnya jadi bonus atau aset, <span class="text-red-400 font-bold">hangus jadi abu</span> sebab ketidakcekapan (inefficiency).
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+          <div class="bg-gray-800 rounded p-4">
+            <div class="text-3xl mb-2">⏰</div>
+            <p class="text-sm opacity-80">Masa Terbuang</p>
+          </div>
+          <div class="bg-gray-800 rounded p-4">
+            <div class="text-3xl mb-2">💰</div>
+            <p class="text-sm opacity-80">Kos Tersembunyi</p>
+          </div>
+          <div class="bg-gray-800 rounded p-4">
+            <div class="text-3xl mb-2">📊</div>
+            <p class="text-sm opacity-80">Sales Tercicir</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-blue-500/10 rounded-lg p-8 mb-8 border-2 border-blue-500/20">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4 text-center">
+          SAFR+ Technology: AUTOMATE OR EVAPORATE
+        </h2>
+        <p class="text-lg text-gray-600 dark:text-gray-300 text-center mb-6">
+          Kami bina <strong class="text-blue-600 dark:text-blue-400">Custom Automated Ecosystem</strong>. 
+          Dari A sampai Z, biar robot yang urus. Anda cuma pantau dashboard.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+            <span class="text-red-500">❌</span> Kos Manual (Cara Lama)
+          </h3>
+          <ul class="text-gray-600 dark:text-gray-300 space-y-2">
+            <li>• Manager 20 jam/bulan = RM7,500/tahun</li>
+            <li>• Sales tercicir = RM120,000/tahun hilang</li>
+            <li>• Human error = kos tambahan</li>
+            <li>• Slow response time</li>
+            <li>• <strong>Total: RM127,500+ setahun hangus</strong></li>
+          </ul>
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+            <span class="text-green-500">✅</span> Sistem Automasi SAFR+
+          </h3>
+          <ul class="text-gray-600 dark:text-gray-300 space-y-2">
+            <li>• Automasi reporting = 0 jam manual</li>
+            <li>• Auto follow-up = 0 sales tercicir</li>
+            <li>• Zero human error</li>
+            <li>• Real-time dashboard</li>
+            <li>• <strong>ROI dalam 3-6 bulan</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-500 rounded-lg p-6 mb-8">
+        <h3 class="text-xl font-semibold text-yellow-900 dark:text-yellow-100 mb-2">
+          ⚠️ Jangan tunggu sampai peti besi kosong baru nak cari kami.
+        </h3>
+        <p class="text-yellow-800 dark:text-yellow-200">
+          Setiap hari yang berlalu tanpa automasi = lebih banyak duit hangus jadi abu. 
+          Setiap sales yang tercicir = peluang yang tak akan kembali.
+        </p>
+      </div>
+
+      <div class="bg-gradient-to-r from-green-600 to-blue-600 rounded-lg p-8 text-center text-white">
+        <h2 class="text-2xl md:text-3xl font-bold mb-4">
+          BERTINDAK SEKARANG
+        </h2>
+        <p class="text-lg mb-6 opacity-90">
+          Komen "AUTO" di bawah, team saya akan DM anda solusi untuk hentikan pembaziran ni serta-merta.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <a 
+            href="/contact" 
+            class="inline-flex items-center px-8 py-4 bg-white text-green-600 rounded-lg hover:bg-gray-100 transition-colors font-bold text-lg shadow-lg"
+          >
+            Hubungi Kami Sekarang
+          </a>
+          <a 
+            href="/services" 
+            class="inline-flex items-center px-8 py-4 bg-transparent border-2 border-white text-white rounded-lg hover:bg-white/10 transition-colors font-bold text-lg"
+          >
+            Lihat Solusi Kami
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 bg-gray-50 dark:bg-gray-800 rounded-lg p-6">
+        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-3">
+          💡 Apa Yang Anda Dapat Dengan Custom Automated Ecosystem:
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <ul class="text-gray-600 dark:text-gray-300 space-y-2">
+            <li>✅ Automated reporting & analytics</li>
+            <li>✅ Auto follow-up system untuk sales</li>
+            <li>✅ Real-time dashboard monitoring</li>
+            <li>✅ Integration dengan sistem sedia ada</li>
+          </ul>
+          <ul class="text-gray-600 dark:text-gray-300 space-y-2">
+            <li>✅ Workflow automation</li>
+            <li>✅ Data synchronization</li>
+            <li>✅ Custom alerts & notifications</li>
+            <li>✅ Scalable untuk growth masa depan</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    author: "SAFR+ Team",
+    date: "2025-01-18",
+    readTime: "4 min read",
+    category: "AI & Innovation",
+    image: "/burn-cash.jpg",
+    tags: ["SAFRPlus", "Automation", "Business Efficiency", "ROI", "Custom Solutions", "Enterprise"]
+  },
+  "safr-plus-chart-analyzer-free": {
+    id: -2,
+    title: "STOP TRADING BUTA TULI. BIAR AI BACA MARKET UNTUK ANDA.",
+    excerpt: "Nak profit konsisten tapi selalu kecundang bila baca market sentiment? Gunakan SAFR+ Chart Analyzer - AI Co-Pilot yang memberi anda 'unfair advantage' sebenar dalam pasaran. Dan berita paling gila? IA PERCUMA.",
+    content: `
+      <div class="text-center mb-8">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
+          STOP TRADING BUTA TULI. BIAR AI BACA MARKET UNTUK ANDA.
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mb-8">
+          Nak profit konsisten tapi selalu kecundang bila baca market sentiment? Emosi kacau, analisis ke laut?
+        </p>
+      </div>
+
+      <div class="bg-gradient-to-r from-purple-500/10 via-blue-500/10 to-purple-500/10 rounded-lg p-8 mb-8 border-2 border-purple-500/20">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4 text-center">
+          Gunakan SAFR+ Chart Analyzer
+        </h2>
+        <p class="text-lg text-gray-600 dark:text-gray-300 text-center mb-6">
+          Ini bukan sekadar indicator, ini adalah <strong class="text-purple-600 dark:text-purple-400">AI Co-Pilot</strong> yang memberi anda 
+          <strong class="text-blue-600 dark:text-blue-400">"unfair advantage" sebenar</strong> dalam pasaran.
+        </p>
+      </div>
+
+      <div class="bg-green-50 dark:bg-green-900/20 border-2 border-green-500 rounded-lg p-6 mb-8">
+        <div class="flex items-start gap-4">
+          <div class="text-4xl">🎉</div>
+          <div>
+            <h3 class="text-2xl font-bold text-green-900 dark:text-green-100 mb-2">
+              Dan berita paling gila? IA PERCUMA.
+            </h3>
+            <p class="text-lg text-green-800 dark:text-green-200 mb-4">
+              Ya, kami lancarkan sebagai <strong>Google Chrome Extension</strong>. 
+              Tak perlu langganan bulanan mahal. Tak ada yuran tersembunyi.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+            <span class="text-green-500">✅</span> Masalah Traders
+          </h3>
+          <ul class="text-gray-600 dark:text-gray-300 space-y-2">
+            <li>• Sentiment market susah nak baca</li>
+            <li>• Emosi kacau masa trade</li>
+            <li>• Analisis sendiri selalu salah</li>
+            <li>• Langganan tools mahal bulanan</li>
+            <li>• Yuran tersembunyi yang tak jangka</li>
+          </ul>
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+            <span class="text-blue-500">🚀</span> Solusi SAFR+ Chart Analyzer
+          </h3>
+          <ul class="text-gray-600 dark:text-gray-300 space-y-2">
+            <li>• AI baca market untuk anda</li>
+            <li>• Analisis objektif tanpa emosi</li>
+            <li>• AI Co-Pilot yang tepat</li>
+            <li>• <strong>PERCUMA</strong> - tiada langganan</li>
+            <li>• Model BYOK - bayar ikut penggunaan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6 mb-8">
+        <h3 class="text-xl font-semibold text-blue-900 dark:text-blue-100 mb-3">
+          Model BYOK (Bring Your Own Key)
+        </h3>
+        <p class="text-blue-800 dark:text-blue-200 mb-4">
+          Cuma pasang, masukkan <strong>OpenAI API Key</strong> anda sendiri, dan biarkan AI buat kerja. 
+          Anda bayar direct ikut penggunaan API anda, kami sediakan engine analisis yang padu.
+        </p>
+        <div class="bg-white dark:bg-gray-800 rounded p-4 mt-4">
+          <p class="text-sm text-gray-600 dark:text-gray-400 mb-2"><strong>Kelebihan BYOK:</strong></p>
+          <ul class="text-sm text-gray-700 dark:text-gray-300 space-y-1 list-disc list-inside">
+            <li>Kawalan penuh ke atas kos API</li>
+            <li>Tiada markup harga dari kami</li>
+            <li>Bayar ikut penggunaan sebenar</li>
+            <li>Lebih jimat untuk traders aktif</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg p-8 text-center text-white mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold mb-4">
+          Jangan tunggu sampai orang lain kaut untung dulu.
+        </h2>
+        <p class="text-lg mb-6 opacity-90">
+          Pasang sekarang di browser anda dan mulakan trading dengan AI precision.
+        </p>
+        <a 
+          href="https://chromewebstore.google.com/detail/safr-chart-analyzer/pcpaeeopkojiddlodfm" 
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center px-8 py-4 bg-white text-purple-600 rounded-lg hover:bg-gray-100 transition-colors font-bold text-lg shadow-lg"
+        >
+          👉 DOWNLOAD CHROME EXTENSION SEKARANG
+        </a>
+      </div>
+
+      <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-6">
+        <h3 class="text-lg font-semibold text-yellow-900 dark:text-yellow-100 mb-2">
+          ⚡ Quick Start Guide
+        </h3>
+        <ol class="text-yellow-800 dark:text-yellow-200 space-y-2 list-decimal list-inside">
+          <li>Download dan pasang extension dari Chrome Web Store</li>
+          <li>Buka TradingView dan pilih chart yang nak dianalisis</li>
+          <li>Klik icon SAFR+ Chart Analyzer</li>
+          <li>Masukkan OpenAI API Key anda (encrypted & secure)</li>
+          <li>Klik "Analyze Chart" dan biarkan AI buat kerja</li>
+          <li>Dapatkan analisis lengkap dengan sentiment, risk level, dan recommendation</li>
+        </ol>
+      </div>
+    `,
+    author: "SAFR+ Team",
+    date: "2025-01-17",
+    readTime: "3 min read",
+    category: "AI & Innovation",
+    image: "/safr+ chart analyzer.png",
+    tags: ["SAFRPlus", "Chart Analyzer", "Trading", "AI", "Chrome Extension", "Free", "BYOK"]
+  },
+  "safr-plus-tronius-teaser-2": {
+    id: -1,
+    title: "SAFR+ TRIONUS Teaser 2",
+    excerpt: "Aset syarikat berterabur? Data tak tally? Kami sedang siapkan solusi muktamad untuk Enterprise Asset Management. SAFR+ TRIONUS. Total Control. Zero Chaos.",
+    content: `
+      <div class="text-center mb-8">
+        <p class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-6">
+          Aset syarikat berterabur? Data tak tally?
+        </p>
+        <p class="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mb-8">
+          Kami sedang siapkan solusi muktamad untuk Enterprise Asset Management. Tunggu pelancaran rasmi kami.
+        </p>
+      </div>
+
+      <div class="bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10 rounded-lg p-8 mb-8">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4 text-center">
+          "SAFR+ TRIONUS. Total Control. Zero Chaos."
+        </h2>
+        <p class="text-lg text-gray-600 dark:text-gray-300 text-center mb-6">
+          Enterprise Asset Management yang membawa transformasi sebenar kepada organisasi anda
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 mb-6">
+          <span class="px-4 py-2 bg-primary/20 text-primary rounded-full font-semibold">#SAFRPlus</span>
+          <span class="px-4 py-2 bg-primary/20 text-primary rounded-full font-semibold">#TRIONUS</span>
+          <span class="px-4 py-2 bg-primary/20 text-primary rounded-full font-semibold">#EnterpriseTech</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Masalah yang Diselesaikan</h3>
+          <ul class="text-gray-600 dark:text-gray-300 space-y-2">
+            <li>• Aset syarikat berterabur dan tidak terurus</li>
+            <li>• Data tidak konsisten dan tidak tepat</li>
+            <li>• Kesukaran mengesan lokasi aset</li>
+            <li>• Pengurusan penyelenggaraan yang tidak sistematik</li>
+          </ul>
+        </div>
+        <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
+          <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Solusi SAFR+ TRIONUS</h3>
+          <ul class="text-gray-600 dark:text-gray-300 space-y-2">
+            <li>• Pengurusan aset yang terpusat dan sistematik</li>
+            <li>• Data real-time yang tepat dan konsisten</li>
+            <li>• Penjejakan aset yang mudah dan pantas</li>
+            <li>• Sistem penyelenggaraan automatik</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6 mt-8">
+        <h3 class="text-lg font-semibold text-blue-900 dark:text-blue-100 mb-2">Hubungi Kami untuk Demo</h3>
+        <p class="text-blue-800 dark:text-blue-200 mb-4">
+          Ingin melihat bagaimana SAFR+ TRIONUS boleh membantu organisasi anda? 
+          Hubungi kami untuk demo percuma dan ketahui lebih lanjut tentang solusi Enterprise Asset Management kami.
+        </p>
+        <a href="/contact" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+          Hubungi Kami
+        </a>
+      </div>
+    `,
+    author: "SAFR+ Team",
+    date: "2025-01-16",
+    readTime: "2 min read",
+    category: "AI & Innovation",
+    image: "/TRIONUS.jpg",
+    tags: ["SAFRPlus", "TRIONUS", "EnterpriseTech", "Enterprise Asset Management", "Innovation"]
+  },
+  "safr-plus-teaser": {
+    id: 0,
+    title: "SAFR+ Teaser",
+    excerpt: "Sesuatu yang bakal mengubah cara organisasi anda bekerja sedang diibangunkan di lab SAFR+. Lupakan cara lama. Era automasi pintar bakal tiba.",
+    content: `
+      <div class="text-center mb-8">
+        <p class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-6">
+          Sesuatu yang bakal mengubah cara organisasi anda bekerja sedang diibangunkan di lab SAFR+.
+        </p>
+        <p class="text-xl md:text-2xl text-gray-700 dark:text-gray-300 mb-8">
+          Lupakan cara lama. Era automasi pintar bakal tiba.
+        </p>
+      </div>
+
+      <div class="bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10 rounded-lg p-8 mb-8">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">
+          The Future of Automation
+        </h2>
+        <p class="text-lg text-gray-600 dark:text-gray-300 text-center mb-6">
+          Discover the future of organizational transformation with SAFR+
+        </p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <span class="px-4 py-2 bg-primary/20 text-primary rounded-full font-semibold">#SAFRPlus</span>
+          <span class="px-4 py-2 bg-primary/20 text-primary rounded-full font-semibold">#ComingSoon</span>
+          <span class="px-4 py-2 bg-primary/20 text-primary rounded-full font-semibold">#AIRevolution</span>
+        </div>
+      </div>
+
+      <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6 mt-8">
+        <h3 class="text-lg font-semibold text-blue-900 dark:text-blue-100 mb-2">Be Part of the Revolution</h3>
+        <p class="text-blue-800 dark:text-blue-200 mb-4">
+          Stay tuned for more updates as we continue to build the future of intelligent automation. 
+          Join us on this exciting journey of transformation.
+        </p>
+        <a href="/contact" class="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+          Get in Touch
+        </a>
+      </div>
+    `,
+    author: "SAFR+ Team",
+    date: "2025-01-15",
+    readTime: "2 min read",
+    category: "AI & Innovation",
+    image: "/future-of-automation-teaser.jpg",
+    tags: ["SAFRPlus", "ComingSoon", "AIRevolution", "Automation", "Innovation"]
+  },
   "safr-tronius-trl-level-5-6-achievement": {
     id: 1,
     title: "SAFR+ TRIONUS Achieves TRL Level 5/6: A Major Milestone in AI Development",
@@ -338,63 +1139,6 @@ const blogPosts = {
     category: "DevOps",
     image: "/placeholder.jpg",
     tags: ["DevOps", "CI/CD", "Infrastructure", "Monitoring"]
-  },
-  "optimizing-database-performance-production": {
-    id: 5,
-    title: "Optimizing Database Performance in Production",
-    excerpt: "Learn the best practices for database optimization and monitoring in production environments.",
-    content: `
-      <p class="text-lg text-gray-600 dark:text-gray-300 mb-6">
-        Next.js 14 introduces groundbreaking features that make building scalable web applications easier and more efficient than ever. 
-        Let's explore the key improvements and how to leverage them in your projects.
-      </p>
-
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 mt-8">App Router and Server Components</h2>
-      <p class="text-gray-600 dark:text-gray-300 mb-4">
-        The new App Router provides a more intuitive file-system based routing system, while Server Components enable 
-        better performance and SEO by rendering components on the server.
-      </p>
-
-      <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3 mt-6">Performance Benefits</h3>
-      <p class="text-gray-600 dark:text-gray-300 mb-4">
-        Server Components reduce the JavaScript bundle size sent to the client, resulting in faster page loads 
-        and improved Core Web Vitals scores.
-      </p>
-
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 mt-8">Advanced Data Fetching</h2>
-      <p class="text-gray-600 dark:text-gray-300 mb-4">
-        Next.js 14 provides powerful data fetching capabilities with automatic caching, revalidation, and streaming.
-      </p>
-
-      <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3 mt-6">Streaming and Suspense</h3>
-      <p class="text-gray-600 dark:text-gray-300 mb-4">
-        Implement progressive loading with streaming and Suspense boundaries for better user experience.
-      </p>
-
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 mt-8">Optimization Techniques</h2>
-      <p class="text-gray-600 dark:text-gray-300 mb-4">
-        Learn advanced optimization techniques to build truly scalable applications.
-      </p>
-
-      <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 mb-6 space-y-2">
-        <li>Image optimization with next/image</li>
-        <li>Font optimization with next/font</li>
-        <li>Bundle analysis and optimization</li>
-        <li>Edge runtime for global performance</li>
-      </ul>
-
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 mt-8">Conclusion</h2>
-      <p class="text-gray-600 dark:text-gray-300 mb-6">
-        Next.js 14 provides the tools and features needed to build modern, scalable web applications. 
-        By leveraging these capabilities effectively, you can create applications that perform well at any scale.
-      </p>
-    `,
-    author: "SAFR+ Team",
-    date: "2024-01-10",
-    readTime: "8 min read",
-    category: "Web Development",
-    image: "/placeholder.jpg",
-    tags: ["Next.js", "React", "Web Development", "Performance"]
   },
   "devops-best-practices-modern-teams-duplicate": {
     id: 6,
@@ -817,7 +1561,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
 
         {/* Featured Image */}
         <div className="relative mb-12">
-          <img
+          <BlogImageModal
             src={post.image}
             alt={post.title}
             className="w-full h-64 md:h-96 object-cover rounded-2xl"

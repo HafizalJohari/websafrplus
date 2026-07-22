@@ -44,11 +44,47 @@ export function NavBar({ items, className, logo }: NavBarProps) {
   return (
     <div
       className={cn(
-        "fixed bottom-0 sm:top-0 left-1/2 -translate-x-1/2 z-50 mb-6 sm:pt-6",
+        "fixed bottom-0 sm:top-0 left-1/2 -translate-x-1/2 z-50 mb-6 sm:pt-6 pointer-events-none",
         className,
       )}
+      // #region agent log
+      onMouseEnter={() => {
+        fetch('http://127.0.0.1:7242/ingest/31e74ef6-3cb2-4af7-a714-e882bf444b77', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            location: 'tubelight-navbar.tsx:45',
+            message: 'Navbar container mouse enter',
+            data: { pathname, isMobile },
+            timestamp: Date.now(),
+            sessionId: 'debug-session',
+            runId: 'run1',
+            hypothesisId: 'A'
+          })
+        }).catch(() => {});
+      }}
+      // #endregion
     >
-      <div className="flex items-center gap-3 bg-background/5 border border-border backdrop-blur-lg py-1 px-1 rounded-full shadow-lg">
+      <div 
+        className="flex items-center gap-3 bg-background/5 border border-border backdrop-blur-lg py-1 px-1 rounded-full shadow-lg pointer-events-auto"
+        // #region agent log
+        onMouseEnter={() => {
+          fetch('http://127.0.0.1:7242/ingest/31e74ef6-3cb2-4af7-a714-e882bf444b77', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              location: 'tubelight-navbar.tsx:51',
+              message: 'Navbar inner content mouse enter',
+              data: { pathname, isMobile },
+              timestamp: Date.now(),
+              sessionId: 'debug-session',
+              runId: 'run1',
+              hypothesisId: 'B'
+            })
+          }).catch(() => {});
+        }}
+        // #endregion
+      >
         {logo && (
           <div className="px-4 py-2 flex items-center">
             {logo}

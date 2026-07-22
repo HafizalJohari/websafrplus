@@ -60,7 +60,9 @@ export function BlogPostCard({ post, variant = "default" }: BlogPostCardProps) {
             {post.readTime}
           </div>
         </div>
-        <Link href={post.slug ? `/blog/${post.slug}` : "#"}>
+        <Link 
+          href={post.slug ? `/blog/${post.slug}` : "#"}
+        >
           <CardTitle className={`font-bold text-foreground group-hover:text-primary transition-colors cursor-pointer ${
             isFeatured ? "text-xl" : "text-lg line-clamp-2"
           }`}>

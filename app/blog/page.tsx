@@ -14,6 +14,78 @@ import { BlogNewsletter } from "@/components/blog-newsletter"
 // Mock blog data - replace with real data from your CMS or API
 const featuredPosts = [
   {
+    id: -5,
+    slug: "bila-sejarah-bertemu-teknologi",
+    title: "Bila Sejarah Bertemu Teknologi: Bukan Sekadar Coding",
+    excerpt: "Minggu lepas, team SAFR+ masuk ke bilik arkib sebuah agensi kerajaan. Klien tanya, 'Boleh ke AI baca tulisan tangan lama ni?' Kami guna OCR & AI Recognition untuk convert fail fizikal ke digital assets yang boleh dicari dalam 0.5 saat.",
+    author: "SAFR+ Team",
+    date: "2025-01-20",
+    readTime: "5 min read",
+    category: "AI & Innovation",
+    image: "/archive.jpg",
+    featured: true
+  },
+  {
+    id: -4,
+    slug: "midnight-automation-n8n-workflow",
+    title: "PUKUL 3 PAGI: MASA ANDA TIDUR, 'STAF' NI TENGAH BUAT KERJA.",
+    excerpt: "Suasana gelap, ofis sunyi. Tapi nampak tak cahaya biru kat skrin tu? Itu tandanya bisnes sedang berjalan autopilot. Dengan SAFR+ Automation, kami tukar 2 jam kerja manual jadi 2 saat kerja robot.",
+    author: "SAFR+ Team",
+    date: "2025-01-19",
+    readTime: "4 min read",
+    category: "AI & Innovation",
+    image: "/n8n.jpg",
+    featured: true
+  },
+  {
+    id: -3,
+    slug: "stop-burning-cash-automate-your-business",
+    title: "STOP BURNING CASH. AUTOMATE YOUR BUSINESS.",
+    excerpt: "Ramai CEO bangga cakap pakai Excel je untuk jimat kos. Tapi bila kira balik, kos manual mereka 3x ganda lebih mahal dari harga sistem automasi! SAFR+ Technology: AUTOMATE OR EVAPORATE.",
+    author: "SAFR+ Team",
+    date: "2025-01-18",
+    readTime: "4 min read",
+    category: "AI & Innovation",
+    image: "/burn-cash.jpg",
+    featured: true
+  },
+  {
+    id: -2,
+    slug: "safr-plus-chart-analyzer-free",
+    title: "STOP TRADING BUTA TULI. BIAR AI BACA MARKET UNTUK ANDA.",
+    excerpt: "Nak profit konsisten tapi selalu kecundang bila baca market sentiment? Gunakan SAFR+ Chart Analyzer - AI Co-Pilot yang memberi anda 'unfair advantage' sebenar dalam pasaran. Dan berita paling gila? IA PERCUMA.",
+    author: "SAFR+ Team",
+    date: "2025-01-17",
+    readTime: "3 min read",
+    category: "AI & Innovation",
+    image: "/safr+ chart analyzer.png",
+    featured: true
+  },
+  {
+    id: -1,
+    slug: "safr-plus-tronius-teaser-2",
+    title: "SAFR+ TRIONUS Teaser 2",
+    excerpt: "Aset syarikat berterabur? Data tak tally? Kami sedang siapkan solusi muktamad untuk Enterprise Asset Management. SAFR+ TRIONUS. Total Control. Zero Chaos.",
+    author: "SAFR+ Team",
+    date: "2025-01-16",
+    readTime: "2 min read",
+    category: "AI & Innovation",
+    image: "/TRIONUS.jpg",
+    featured: true
+  },
+  {
+    id: 0,
+    slug: "safr-plus-teaser",
+    title: "SAFR+ Teaser",
+    excerpt: "Sesuatu yang bakal mengubah cara organisasi anda bekerja sedang diibangunkan di lab SAFR+. Lupakan cara lama. Era automasi pintar bakal tiba.",
+    author: "SAFR+ Team",
+    date: "2025-01-15",
+    readTime: "2 min read",
+    category: "AI & Innovation",
+    image: "/future-of-automation-teaser.jpg",
+    featured: true
+  },
+  {
     id: 1,
     slug: "safr-tronius-trl-level-5-6-achievement",
     title: "SAFR+ TRIONUS Achieves TRL Level 5/6: A Major Milestone in AI Development",
@@ -61,7 +133,8 @@ const recentPosts = [
     date: "2024-01-05",
     readTime: "6 min read",
     category: "DevOps",
-    image: "/placeholder.jpg"
+    image: "/placeholder.jpg",
+    featured: false
   },
   {
     id: 5,
@@ -72,7 +145,8 @@ const recentPosts = [
     date: "2024-01-03",
     readTime: "4 min read",
     category: "Database",
-    image: "/placeholder.jpg"
+    image: "/placeholder.jpg",
+    featured: false
   },
   {
     id: 6,
@@ -83,7 +157,8 @@ const recentPosts = [
     date: "2023-12-28",
     readTime: "7 min read",
     category: "Security",
-    image: "/placeholder.jpg"
+    image: "/placeholder.jpg",
+    featured: false
   },
   {
     id: 7,
@@ -94,7 +169,8 @@ const recentPosts = [
     date: "2023-12-20",
     readTime: "9 min read",
     category: "Architecture",
-    image: "/placeholder.jpg"
+    image: "/placeholder.jpg",
+    featured: false
   },
   {
     id: 8,
@@ -105,7 +181,8 @@ const recentPosts = [
     date: "2023-12-15",
     readTime: "6 min read",
     category: "Frontend",
-    image: "/placeholder.jpg"
+    image: "/placeholder.jpg",
+    featured: false
   },
   {
     id: 9,
@@ -116,7 +193,8 @@ const recentPosts = [
     date: "2023-12-10",
     readTime: "5 min read",
     category: "API Design",
-    image: "/placeholder.jpg"
+    image: "/placeholder.jpg",
+    featured: false
   },
   {
     id: 10,
@@ -127,7 +205,8 @@ const recentPosts = [
     date: "2023-12-05",
     readTime: "8 min read",
     category: "Cloud",
-    image: "/placeholder.jpg"
+    image: "/placeholder.jpg",
+    featured: false
   }
 ]
 
@@ -144,12 +223,17 @@ const categories = [
   "Cloud"
 ]
 
+// Combine all posts for filtering - moved outside component for static export compatibility
+// Sort by date (newest first) to ensure latest posts appear first
+const allPosts = [...featuredPosts, ...recentPosts].sort((a, b) => {
+  const dateA = new Date(a.date).getTime()
+  const dateB = new Date(b.date).getTime()
+  return dateB - dateA // Newest first
+})
+
 export default function BlogPage() {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("All")
-
-  // Combine all posts for filtering
-  const allPosts = [...featuredPosts, ...recentPosts]
 
   // Filter posts based on search query and selected category
   const filteredPosts = useMemo(() => {
@@ -163,11 +247,13 @@ export default function BlogPage() {
       
       return matchesSearch && matchesCategory
     })
-  }, [searchQuery, selectedCategory, allPosts])
+  }, [searchQuery, selectedCategory])
 
   // Separate featured and regular posts from filtered results
   const filteredFeaturedPosts = filteredPosts.filter(post => post.featured).slice(0, 3)
-  const filteredRecentPosts = filteredPosts.filter(post => !post.featured)
+  // Show all posts in recent section, excluding the 3 already shown in featured
+  const featuredPostIds = filteredFeaturedPosts.map(post => post.id)
+  const filteredRecentPosts = filteredPosts.filter(post => !featuredPostIds.includes(post.id))
 
   return (
     <div className="min-h-screen">
@@ -248,15 +334,6 @@ export default function BlogPage() {
                 ))}
               </div>
               
-              <div className="text-center mt-12">
-                <Button 
-                  size="lg"
-                  className="shadow-lg hover:shadow-xl transition-all duration-200"
-                >
-                  View All Articles
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
-              </div>
             </>
           ) : (
             <div className="text-center py-16">
